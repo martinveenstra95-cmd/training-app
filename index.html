@@ -11,79 +11,99 @@
 <title>Training</title>
 <link rel="apple-touch-icon" id="touchicon" href="">
 <style>
-:root{--bg:#0b1220;--card:#162033;--card2:#1f2b42;--line:#27344d;--txt:#f1f5f9;--mut:#8ea0ba;--acc:#22c55e;--acc2:#3b82f6;--red:#ef4444;--amb:#f59e0b}
+:root{--bg:#0b0d12;--card:#171a23;--card2:#212634;--line:#2a2f3e;--txt:#f3f5f9;--mut:#8b93a7;--acc:#34d399;--acc2:#60a5fa;--red:#f87171;--amb:#fbbf24}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
-body{background:linear-gradient(180deg,#0b1220,#0f1a2e 60%);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
-header{padding:14px 16px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-h1{font-size:28px;margin:0;letter-spacing:-.5px;white-space:nowrap}
-h2{font-size:17px;margin:0}
-main{padding:0 12px;max-width:720px;margin:0 auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+body{min-height:100vh;padding:env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom));background:radial-gradient(900px 400px at 100% -10%,rgba(52,211,153,.10),transparent 60%),var(--bg)}
+header{padding:16px 16px 4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:30px;margin:0;letter-spacing:-.8px;white-space:nowrap;font-weight:700}
+h2{font-size:17px;margin:0;font-weight:650}
+main{padding:0 14px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0}
 button,select,input,textarea{font:inherit;color:inherit}
-button{background:var(--card2);border:0;border-radius:12px;padding:10px 14px;min-height:40px;cursor:pointer}
+button{background:var(--card2);border:0;border-radius:14px;padding:10px 14px;min-height:40px;cursor:pointer}
 button:active{transform:scale(.97)}
-button.pri{background:var(--acc);color:#04210f;font-weight:700}
-button.blue{background:var(--acc2)}
+button.pri{background:var(--acc);color:#04251a;font-weight:700}
+button.blue{background:var(--acc2);color:#04182e;font-weight:600}
 button.danger{background:transparent;color:var(--red)}
-button.sm{padding:6px 12px;font-size:14px;min-height:34px}
+button.sm{padding:6px 12px;font-size:14px;min-height:34px;border-radius:12px}
 button.ic{width:38px;height:38px;min-height:0;padding:0;font-size:18px;border-radius:50%}
-input,select,textarea{background:#0e1626;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
-input[type=checkbox]{width:30px;height:30px;accent-color:var(--acc);flex:none}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(11,18,32,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;padding:6px 10px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:6px}
-nav button{flex:1;background:none;border-radius:14px;padding:8px 4px;color:var(--mut);font-size:12px}
-nav button.on{color:var(--acc);background:rgba(34,197,94,.12)}
-nav button span{display:block;font-size:22px;line-height:1.1}
+input,select,textarea{background:#0f121a;border:1px solid var(--line);border-radius:12px;padding:10px;width:100%}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:30px;height:30px;border-radius:50%;border:2px solid #3a4152;background:transparent;flex:none;padding:0;position:relative}
+input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
+input[type=checkbox]:checked::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#04251a;font-weight:800;font-size:17px}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:696px;margin:0 auto;background:rgba(23,26,35,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;padding:6px;border:1px solid var(--line);border-radius:26px;gap:4px;z-index:20}
+nav button{flex:1;background:none;border-radius:20px;padding:8px 4px 6px;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:0}
+nav button.on{color:var(--acc);background:rgba(52,211,153,.13)}
+nav svg{width:24px;height:24px}
 .row{display:flex;gap:8px;align-items:center}
 .sp{justify-content:space-between}
 .mut{color:var(--mut);font-size:14px}
-.sub{color:var(--mut);font-size:14px;padding:0 16px 6px}
+.sub{color:var(--mut);font-size:14px;padding:0 16px 8px}
+.hero{border-radius:26px;padding:18px;margin:10px 0;color:#fff;background:linear-gradient(145deg,#176a52,#2b9a74);box-shadow:0 10px 30px rgba(20,120,90,.25)}
+.hero.run{background:linear-gradient(145deg,#1d4f95,#3a78c9);box-shadow:0 10px 30px rgba(40,90,170,.25)}
+.hero .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;background:rgba(255,255,255,.18);border-radius:10px;padding:3px 9px}
+.hero h3{margin:10px 0 2px;font-size:26px;font-weight:650;letter-spacing:-.4px;line-height:1.15}
+.hero .meta{opacity:.85;font-size:14px}
+.hero button{width:100%;margin-top:16px;background:rgba(255,255,255,.2);color:#fff;font-weight:650;min-height:50px;border-radius:16px;font-size:17px}
+.hero .note{color:#fde68a}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
+.tile{display:flex;align-items:center;gap:10px}
+.tile .d{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px}
+.tile b{display:block;font-size:17px;line-height:1.15}
+.tile span{color:var(--mut);font-size:12px}
 .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 4px}
-.dchip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 0 7px;text-align:center;color:var(--mut);font-size:12px;min-height:0}
+.dchip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 0 7px;text-align:center;color:var(--mut);font-size:12px;min-height:0}
 .dchip b{display:block;font-size:17px;color:var(--txt);margin:1px 0 3px}
-.dchip.today{border-color:var(--acc)}
+.dchip.today{border-color:var(--acc);background:rgba(52,211,153,.10)}
 .dchip.today b{color:var(--acc)}
 .dots{display:flex;justify-content:center;gap:3px;height:8px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--acc2)}
 .dot.hard{background:var(--amb)}.dot.str{background:var(--acc)}.dot.done{opacity:.35}
-.day.today{border-color:var(--acc);box-shadow:0 0 0 1px rgba(34,197,94,.25)}
+.day.today{border-color:rgba(52,211,153,.55)}
 .dayh{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.badge{font-size:11px;background:var(--acc);color:#04210f;border-radius:8px;padding:2px 6px;margin-left:6px;font-weight:700;vertical-align:middle}
+.badge{font-size:11px;background:var(--acc);color:#04251a;border-radius:8px;padding:2px 7px;margin-left:8px;font-weight:800;vertical-align:middle}
 .rest{color:var(--mut);font-size:14px;margin-top:8px}
-.chip{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:14px;padding:10px;margin-top:10px;border-left:4px solid var(--acc)}
-.chip.run{border-left-color:var(--acc2)}
-.chip.run.hard{border-left-color:var(--amb)}
-.chip.done{opacity:.6}
+.chip{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:18px;padding:12px;margin-top:10px}
+.chip .em{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(52,211,153,.15);font-size:18px}
+.chip.run .em{background:rgba(96,165,250,.16)}
+.chip.run.hard .em{background:rgba(251,191,36,.16)}
+.chip.done{opacity:.55}
 .chip b{display:block;line-height:1.25}
 .chip .grow{flex:1;min-width:0}
 .note{color:var(--amb);font-size:13px;margin-top:3px}
-.setrow{display:grid;grid-template-columns:28px 1fr 1fr 40px;gap:8px;align-items:center;margin-top:8px}
-.setrow .n{color:var(--mut);text-align:center}
-.setrow input:not([type=checkbox]){text-align:center;font-size:18px;padding:12px 6px}
-.lab{display:grid;grid-template-columns:28px 1fr 1fr 40px;gap:8px;font-size:12px;color:var(--mut);text-align:center}
-.media{margin-top:8px}
-.media img,.media video{max-width:100%;border-radius:12px;display:block}
-.prog{height:8px;background:#27344d;border-radius:4px;overflow:hidden;margin:8px 0 0}
-.prog div{height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
-.sticky{position:sticky;top:0;z-index:5;background:var(--card)}
-.exdone{border-left:4px solid var(--acc)}
+.ex h2{font-size:19px}
+.setrow{display:grid;grid-template-columns:38px 1fr 1fr;gap:10px;align-items:center;margin-top:9px}
+.setc{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:var(--card2);border:2px solid #3a4152;color:var(--mut);font-weight:700}
+.setc.on{background:var(--acc);border-color:var(--acc);color:#04251a}
+.fld{position:relative}
+.fld input{text-align:center;font-size:19px;font-weight:600;padding:11px 34px 11px 8px;background:var(--card2);border-color:transparent}
+.fld span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:12px;pointer-events:none}
+.exstats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding-top:10px;border-top:1px solid var(--line);text-align:center}
+.exstats b{display:block;font-size:16px}.exstats span{font-size:12px;color:var(--mut)}
+.media{margin-top:10px}
+.media img,.media video{max-width:100%;border-radius:14px;display:block}
+.prog{height:8px;background:#2a2f3e;border-radius:4px;overflow:hidden;margin:10px 0 0}
+.prog div{height:100%;background:linear-gradient(90deg,#34d399,#6ee7b7)}
+.sticky{position:sticky;top:6px;z-index:5;background:rgba(23,26,35,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.exdone{border-color:rgba(52,211,153,.5)}
 a{color:var(--acc2)}
 .hidden{display:none}
-.ex-edit{background:var(--card2);border-radius:12px;padding:10px;margin-top:10px}
+.ex-edit{background:var(--card2);border-radius:14px;padding:10px;margin-top:10px}
 .ex-edit .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 label{font-size:12px;color:var(--mut);display:block;margin-top:8px}
 .pill{font-size:12px;padding:5px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
 .pill.ok{color:var(--acc)}.pill.err{color:var(--red)}.pill.busy{color:var(--amb)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);border-radius:22px 22px 0 0;width:100%;max-width:720px;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);border-radius:26px 26px 0 0;width:100%;max-width:720px;padding:18px 14px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
 .sheet h2{margin-bottom:4px}
 .wk{margin-top:12px}
 .wk .cap{font-size:13px;color:var(--mut);margin-bottom:6px}
 .wkrow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .wkrow button{padding:8px 0;min-height:0;font-size:13px;line-height:1.2;text-align:center}
 .wkrow button b{display:block;font-size:16px}
-.wkrow button.cur{background:var(--acc);color:#04210f}
+.wkrow button.cur{background:var(--acc);color:#04251a}
 .wkrow button.td{outline:1px solid var(--acc)}
 .typebtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:8px;padding:12px;font-size:16px}
 .typebtn .e{font-size:26px}
@@ -93,9 +113,9 @@ label{font-size:12px;color:var(--mut);display:block;margin-top:8px}
 <header><h1 id="title">Training</h1><div id="hdr" class="row"></div></header>
 <main id="app"></main>
 <nav>
-  <button data-t="week"><span>📅</span>Week</button>
-  <button data-t="train"><span>🏋️</span>Training</button>
-  <button data-t="plan"><span>📝</span>Schema</button>
+  <button data-t="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Week</button>
+  <button data-t="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Training</button>
+  <button data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>Schema</button>
 </nav>
 <script>
 (function(){
@@ -552,18 +572,97 @@ function addRunSheet(di){
     p.appendChild(el('button',{class:'sm',style:'margin-top:12px',text:'Annuleer',onclick:close}));
   });
 }
+
+function num(x){var n=parseFloat(String(x==null?'':x).replace(',','.'));return isNaN(n)?0:n}
+function dayStats(dateISO){
+  var vol=0,sets=0,reps=0;
+  Object.keys(S.logs).forEach(function(k){
+    if(k.split('|')[0]!==dateISO)return;var l=S.logs[k];
+    Object.keys(l.ex||{}).forEach(function(eid){(l.ex[eid]||[]).forEach(function(st){
+      if(st&&st.d){sets++;reps+=num(st.r);vol+=num(st.w)*num(st.r)}})});
+  });
+  return {vol:vol,sets:sets,reps:reps};
+}
+function weekStats(ws){
+  var cum=[],tot={vol:0,sets:0,reps:0};
+  for(var i=0;i<7;i++){var d=dayStats(iso(addDays(ws,i)));tot.vol+=d.vol;tot.sets+=d.sets;tot.reps+=d.reps;cum.push(tot.vol)}
+  tot.cum=cum;return tot;
+}
+function fmtNum(n){return Math.round(n).toLocaleString('nl-NL')}
+function lineChart(a,b,upto){
+  var W=320,H=110,P=6,NS='http://www.w3.org/2000/svg';
+  var max=Math.max.apply(null,a.concat(b).concat([1]));
+  function pts(arr,n){return arr.slice(0,n).map(function(v,i){return (P+i*(W-2*P)/6).toFixed(1)+','+(H-P-(v/max)*(H-2*P)).toFixed(1)}).join(' ')}
+  var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+(H+16));svg.setAttribute('width','100%');
+  for(var g=0;g<4;g++){var ln=document.createElementNS(NS,'line');var y=P+g*(H-2*P)/3;ln.setAttribute('x1',0);ln.setAttribute('x2',W);ln.setAttribute('y1',y);ln.setAttribute('y2',y);ln.setAttribute('stroke','#2a2f3e');ln.setAttribute('stroke-width','1');svg.appendChild(ln)}
+  function line(points,color,w){var pl=document.createElementNS(NS,'polyline');pl.setAttribute('points',points);pl.setAttribute('fill','none');pl.setAttribute('stroke',color);pl.setAttribute('stroke-width',w);pl.setAttribute('stroke-linecap','round');pl.setAttribute('stroke-linejoin','round');svg.appendChild(pl)}
+  line(pts(b,7),'#5b6377',2);
+  line(pts(a,upto),'#34d399',3);
+  for(var i=0;i<7;i++){var t=document.createElementNS(NS,'text');t.setAttribute('x',P+i*(W-2*P)/6);t.setAttribute('y',H+12);t.setAttribute('fill','#8b93a7');t.setAttribute('font-size','10');t.setAttribute('text-anchor','middle');t.textContent=DAYS[i];svg.appendChild(t)}
+  return svg;
+}
+function heroItem(){
+  var today=new Date();today.setHours(0,0,0,0);
+  for(var off=0;off<14;off++){
+    var di=iso(addDays(today,off));
+    var ss=sessionsFor(di).filter(function(i){var l=S.logs[di+'|'+i.w.id];return !(l&&l.done)});
+    if(ss.length)return {off:off,di:di,kind:'str',it:ss[0]};
+    var rs=liveRuns().filter(function(r){return r.date===di&&!r.done});
+    if(rs.length)return {off:off,di:di,kind:'run',r:rs[0]};
+  }
+  return null;
+}
+function heroCard(){
+  var h=heroItem();
+  if(!h)return el('div',{class:'card'},[el('b',{text:'Alles afgerond 🎉'}),el('div',{class:'mut',text:'Geen geplande trainingen de komende twee weken.'})]);
+  var tag=h.off===0?'VANDAAG':(h.off===1?'MORGEN':fmtDate(parse(h.di)).toUpperCase());
+  var box;
+  if(h.kind==='str'){
+    var w=h.it.w;
+    box=el('div',{class:'hero'},[el('span',{class:'tag',text:tag}),el('h3',{text:w.name}),
+      el('div',{class:'meta',text:(w.minutes?w.minutes+' min · ':'')+w.exercises.length+' oefeningen'})]);
+    if(h.it.note)box.appendChild(el('div',{class:'meta note',text:'↪ '+h.it.note}));
+    box.appendChild(el('button',{text:'Start training',onclick:function(){active={date:h.di,wid:w.id};tab='train';render()}}));
+  }else{
+    var t=runType(h.r.type)||{name:'?',icon:'🏃',detail:''};
+    box=el('div',{class:'hero run'},[el('span',{class:'tag',text:tag}),el('h3',{text:t.icon+' '+t.name}),el('div',{class:'meta',text:t.detail||''})]);
+    box.appendChild(el('button',{text:'✓ Markeer als gedaan',onclick:function(){h.r.done=true;h.r.t=now();save();render()}}));
+  }
+  return box;
+}
+function overviewCard(ws,sch,runs){
+  var st=weekStats(ws),prev=weekStats(addDays(ws,-7));
+  var today=new Date();today.setHours(0,0,0,0);
+  var diff=Math.floor((today-ws)/864e5);var upto=diff<0?0:(diff>6?7:diff+1);
+  var strDone=sch.filter(function(i){var l=S.logs[i.date+'|'+i.w.id];return l&&l.done}).length,runDone=runs.filter(function(r){return r.done}).length;
+  var c=el('div',{class:'card'});
+  c.appendChild(el('div',{class:'row sp'},[el('h2',{text:'Overzicht'}),el('span',{class:'mut',style:'font-size:12px',text:'● deze week  ○ vorige week'})]));
+  c.appendChild(el('div',{style:'margin-top:8px'},[lineChart(st.cum,prev.cum,upto)]));
+  var diffV=st.vol-prev.vol;
+  var tiles=el('div',{class:'tiles'});
+  function tile(bg,ic,val,lab){tiles.appendChild(el('div',{class:'tile'},[el('div',{class:'d',style:'background:'+bg,text:ic}),el('div',null,[el('b',{text:val}),el('span',{text:lab})])]))}
+  tile('rgba(52,211,153,.18)','💪',(strDone+runDone)+'/'+(sch.length+runs.length),'Trainingen');
+  tile('rgba(244,114,182,.18)','🏋️',fmtNum(st.vol)+' kg','Volume ('+(diffV>=0?'+':'')+fmtNum(diffV)+')');
+  tile('rgba(251,191,36,.18)','🔢',String(st.sets),'Sets');
+  tile('rgba(129,140,248,.2)','🔁',String(st.reps),'Herhalingen');
+  c.appendChild(tiles);return c;
+}
 function weekItems(ws){var a=iso(ws),b=iso(addDays(ws,6));return schedule(ws).filter(function(i){return i.date>=a&&i.date<=b})}
 
 function viewWeek(){
   var ws=weekStart,we=addDays(ws,6),wsI=iso(ws),weI=iso(we);
-  title.textContent='Week '+isoWeek(ws);
-  hdr.appendChild(el('button',{class:'ic',text:'‹',onclick:function(){weekStart=addDays(weekStart,-7);render()}}));
-  hdr.appendChild(el('button',{class:'sm',text:'Vandaag',onclick:function(){weekStart=monday(new Date());render()}}));
-  hdr.appendChild(el('button',{class:'ic',text:'›',onclick:function(){weekStart=addDays(weekStart,7);render()}}));
+  title.textContent='Hoi Martin';
   var sch=weekItems(ws),todayISO=iso(new Date());
   var runs=liveRuns().filter(function(r){return r.date>=wsI&&r.date<=weI});
   var strDone=sch.filter(function(i){var l=S.logs[i.date+'|'+i.w.id];return l&&l.done}).length,runDone=runs.filter(function(r){return r.done}).length;
-  app.appendChild(el('div',{class:'sub',text:ws.getDate()+' '+MONTHS[ws.getMonth()]+' – '+we.getDate()+' '+MONTHS[we.getMonth()]+' · kracht '+strDone+'/'+sch.length+' · loop/fiets '+runDone+'/'+runs.length}));
+  app.appendChild(el('div',{class:'row sp',style:'padding:2px 2px 6px'},[
+    el('div',{class:'mut',text:'Week '+isoWeek(ws)+' · '+ws.getDate()+' '+MONTHS[ws.getMonth()]+' – '+we.getDate()+' '+MONTHS[we.getMonth()]}),
+    el('div',{class:'row'},[
+      el('button',{class:'ic',text:'‹',onclick:function(){weekStart=addDays(weekStart,-7);render()}}),
+      el('button',{class:'sm',text:'Nu',onclick:function(){weekStart=monday(new Date());render()}}),
+      el('button',{class:'ic',text:'›',onclick:function(){weekStart=addDays(weekStart,7);render()}})])]));
+  app.appendChild(heroCard());
+  app.appendChild(overviewCard(ws,sch,runs));
 
   // weekoverzicht
   var strip=el('div',{class:'strip'}),cards={};
@@ -590,7 +689,8 @@ function viewWeek(){
       cb.addEventListener('change',function(){r.done=cb.checked;r.t=now();save();render()});
       var chip=el('div',{class:'chip run'+(t.hard?' hard':'')+(r.done?' done':'')});
       chip.appendChild(cb);
-      chip.appendChild(el('div',{class:'grow'},[el('b',{text:t.icon+' '+t.name}),el('span',{class:'mut',text:t.detail||''})]));
+      chip.appendChild(el('div',{class:'em',text:t.icon}));
+      chip.appendChild(el('div',{class:'grow'},[el('b',{text:t.name}),el('span',{class:'mut',text:t.detail||''})]));
       chip.appendChild(el('button',{class:'ic',text:'⇄',onclick:function(){moveSheet(t.name,di,function(nd){r.date=nd;r.t=now();save()})}}));
       chip.appendChild(el('button',{class:'ic danger',text:'✕',onclick:function(){if(confirm(t.name+' verwijderen?')){r.del=true;r.t=now();save();render()}}}));
       card.appendChild(chip);
@@ -598,7 +698,8 @@ function viewWeek(){
     strs.forEach(function(it){
       var w=it.w,l=S.logs[di+'|'+w.id],done=l&&l.done;
       var chip=el('div',{class:'chip'+(done?' done':'')});
-      var info=el('div',{class:'grow'},[el('b',{text:(done?'✅ ':'💪 ')+w.name}),el('span',{class:'mut',text:w.exercises.length+' oefeningen'})]);
+      chip.appendChild(el('div',{class:'em',text:done?'✅':'💪'}));
+      var info=el('div',{class:'grow'},[el('b',{text:w.name}),el('span',{class:'mut',text:w.exercises.length+' oefeningen'})]);
       if(it.note)info.appendChild(el('div',{class:'note',text:'↪ '+it.note}));
       if(it.manual)info.appendChild(el('div',{class:'mut',text:it.incoming?'Verplaatst vanuit een andere week':'Handmatig verplaatst'}));
       chip.appendChild(info);
@@ -640,13 +741,13 @@ function viewTrain(){
   app.appendChild(el('div',{class:'card sticky'},[el('div',{class:'row sp'},[el('b',{text:w.name}),el('span',{class:'mut',text:ticked+'/'+total+' sets'})]),el('div',{class:'mut',text:fmtDate(d)+(w.minutes?' · '+w.minutes+' min':'')}),el('div',{class:'prog'},[el('div',{style:'width:'+pct+'%'})])]));
 
   w.exercises.forEach(function(ex){
-    var exSets=(l0.ex&&l0.ex[ex.id])||[],exAll=true;
-    for(var q=0;q<ex.sets;q++){if(!(exSets[q]&&exSets[q].d))exAll=false}
-    var card=el('div',{class:'card'+(exAll?' exdone':'')});
-    card.appendChild(el('div',{class:'row sp'},[el('h2',{text:(exAll?'✅ ':'')+ex.name}),el('span',{class:'mut',text:ex.sets+' × '+ex.reps})]));
-    var prev=lastWeight(ex.id,active.date);
-    var hint=prev!=null?'Vorige keer: '+prev+' kg':(ex.weight?'Startgewicht: '+ex.weight+' kg':'');
-    if(hint)card.appendChild(el('div',{class:'mut',text:hint}));
+    var exSets=(l0.ex&&l0.ex[ex.id])||[],exAll=true,vol=0,reps=0,wsum=0,wn=0;
+    for(var q=0;q<ex.sets;q++){
+      var st=exSets[q];
+      if(!(st&&st.d))exAll=false;
+      else{reps+=num(st.r);vol+=num(st.w)*num(st.r);if(num(st.w)>0){wsum+=num(st.w);wn++}}
+    }
+    var card=el('div',{class:'card ex'+(exAll?' exdone':'')});
     var mediaWrap=el('div',{class:'media hidden'});
     var url=safeUrl(ex.media);
     if(url){
@@ -654,32 +755,39 @@ function viewTrain(){
       else mediaWrap.appendChild(el('img',{src:url,alt:ex.name,loading:'lazy'}));
     }
     mediaWrap.appendChild(el('div',null,[el('a',{href:ytSearch(ex.name),target:'_blank',rel:'noopener',text:'▶ Zoek filmpje op YouTube'})]));
-    card.appendChild(el('div',{style:'margin-top:6px'},[el('button',{class:'sm',text:'🖼 Uitleg',onclick:function(){mediaWrap.classList.toggle('hidden')}})]));
+    card.appendChild(el('div',{class:'row sp'},[el('h2',{text:(exAll?'✅ ':'')+ex.name}),
+      el('div',{class:'row'},[el('span',{class:'mut',text:ex.sets+' × '+ex.reps}),el('button',{class:'ic sm',text:'?',onclick:function(){mediaWrap.classList.toggle('hidden')}})])]));
+    var prev=lastWeight(ex.id,active.date);
+    var hint=prev!=null?'Vorige keer: '+prev+' kg':(ex.weight?'Startgewicht: '+ex.weight+' kg':'');
+    if(hint)card.appendChild(el('div',{class:'mut',style:'margin-top:2px',text:hint}));
     card.appendChild(mediaWrap);
-    card.appendChild(el('div',{class:'lab',style:'margin-top:8px'},[el('span',{text:'Set'}),el('span',{text:'Gewicht (kg)'}),el('span',{text:'Herhalingen'}),el('span',{text:'✓'})]));
     for(var i=0;i<ex.sets;i++){(function(i){
       var cur=(l0.ex&&l0.ex[ex.id]&&l0.ex[ex.id][i])||{w:'',r:'',d:false};
       function setObj(){var l=ensureLog(key);var a=l.ex[ex.id]||(l.ex[ex.id]=[]);for(var j=0;j<=i;j++)if(!a[j])a[j]={w:'',r:'',d:false};l.t=now();return a[i]}
-      var wi=el('input',{type:'number',inputmode:'decimal',step:'0.5',placeholder:String(prev!=null?prev:(ex.weight||'')),value:cur.w===''||cur.w==null?'':cur.w});
+      var pw=(i>0&&exSets[i-1]&&exSets[i-1].w!==''&&exSets[i-1].w!=null)?exSets[i-1].w:(prev!=null?prev:(ex.weight||''));
+      var wi=el('input',{type:'number',inputmode:'decimal',step:'0.5',placeholder:String(pw),value:cur.w===''||cur.w==null?'':cur.w});
       var ri=el('input',{type:'number',inputmode:'numeric',placeholder:String(ex.reps).split('-')[0].replace(/\D/g,''),value:cur.r===''||cur.r==null?'':cur.r});
-      var ck=el('input',{type:'checkbox'});ck.checked=!!cur.d;
       wi.addEventListener('input',function(){setObj().w=wi.value;save()});
       ri.addEventListener('input',function(){setObj().r=ri.value;save()});
-      ck.addEventListener('change',function(){
-        var s=setObj();s.d=ck.checked;
-        if(ck.checked){
-          if(s.w===''&&wi.placeholder){s.w=wi.placeholder;}
-          if(s.r===''&&ri.placeholder){s.r=ri.placeholder;}
+      var ck=el('button',{class:'setc'+(cur.d?' on':''),text:cur.d?'✓':String(i+1),onclick:function(){
+        var s=setObj();s.d=!s.d;
+        if(s.d){
+          if(s.w===''&&wi.placeholder)s.w=wi.placeholder;
+          if(s.r===''&&ri.placeholder)s.r=ri.placeholder;
         }
         save();render();
-      });
-      card.appendChild(el('div',{class:'setrow'},[el('span',{class:'n',text:String(i+1)}),wi,ri,ck]));
+      }});
+      card.appendChild(el('div',{class:'setrow'},[ck,el('div',{class:'fld'},[wi,el('span',{text:'kg'})]),el('div',{class:'fld'},[ri,el('span',{text:'reps'})])]));
     })(i)}
+    card.appendChild(el('div',{class:'exstats'},[
+      el('div',null,[el('b',{text:fmtNum(vol)+' kg'}),el('span',{text:'Volume'})]),
+      el('div',null,[el('b',{text:String(reps)}),el('span',{text:'Herhalingen'})]),
+      el('div',null,[el('b',{text:wn?(Math.round(wsum/wn*10)/10)+' kg':'–'}),el('span',{text:'Gem. gewicht'})])]));
     app.appendChild(card);
   });
 
   var isDone=!!l0.done;
-  app.appendChild(el('button',{class:isDone?'':'pri',style:'width:100%;margin:10px 0',text:isDone?'↩ Markeer als niet afgerond':'✅ Training afronden',onclick:function(){var l=ensureLog(key);l.done=!l.done;l.t=now();save();tab='week';render()}}));
+  app.appendChild(el('button',{class:isDone?'':'pri',style:'width:100%;margin:10px 0;min-height:52px;font-size:17px;border-radius:18px',text:isDone?'↩ Markeer als niet afgerond':'✅ Training afronden',onclick:function(){var l=ensureLog(key);l.done=!l.done;l.t=now();save();tab='week';render()}}));
 }
 
 function viewPlan(){
