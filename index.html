@@ -627,7 +627,7 @@ var SEED = {
  "moves": {},
  "logs": {},
  "settings": {
-  "n": 4,
+  "n": 3,
   "t": 0
  }
 };
@@ -782,6 +782,27 @@ function todaysDefault(){
   for(var i=1;i<14;i++){var d=iso(addDays(new Date(),i)),s=sessionsFor(d);if(s.length)return {date:d,wid:s[0].w.id}}
   return activeWorkouts().length?{date:t,wid:activeWorkouts()[0].id}:null;
 }
+function repTop(reps){
+  var r=String(reps||'');if(/sec|min|max/i.test(r))return null;
+  var m=r.match(/(\d+)\s*-\s*(\d+)/);if(m)return +m[2];
+  m=r.match(/^(\d+)/);return m?+m[1]:null;
+}
+function stepFor(ex){return ex.step||(/dumbbell/i.test(ex.name)?2.25:2.5)}
+// laatste keer + voorstel voor nu: alle sets gehaald op de bovenkant van het bereik => +1 stap
+function suggest(ex,beforeISO){
+  var bd='',found=null;
+  Object.keys(S.logs).forEach(function(k){
+    var d=k.split('|')[0];if(d>=beforeISO)return;
+    var sets=(S.logs[k].ex&&S.logs[k].ex[ex.id])||[];
+    var done=sets.filter(function(x){return x&&x.d&&num(x.w)>0});
+    if(done.length&&d>bd){bd=d;found=done}
+  });
+  if(!found)return null;
+  var w=0;found.forEach(function(x){if(num(x.w)>w)w=num(x.w)});
+  var top=repTop(ex.reps),hit=top&&found.length>=ex.sets&&found.every(function(x){return num(x.r)>=top});
+  var next=hit?Math.round((w+stepFor(ex))*100)/100:w;
+  return {prev:w,next:next,up:!!hit,date:bd};
+}
 function lastWeight(exId,beforeISO){
   var best=null,bd='';
   for(var k in S.logs){var d=k.split('|')[0];if(d>=beforeISO)continue;
@@ -789,7 +810,7 @@ function lastWeight(exId,beforeISO){
     for(var i=sets.length-1;i>=0;i--){if(sets[i]&&sets[i].w!==''&&sets[i].w!=null){if(d>bd){bd=d;best=sets[i].w}break}}}
   return best;
 }
-function strengthN(){return (S.settings&&S.settings.n===3)?3:4}
+function strengthN(){return (S.settings&&S.settings.n===4)?4:3}
 function activeWorkouts(){var n=strengthN();return S.workouts.filter(function(w){return !(n===3&&w.only4)})}
 function exercisesOf(w){var n=strengthN();return w.exercises.filter(function(x){return !(n===3&&x.mode==='4')&&!(n===4&&x.mode==='3')})}
 function minutesOf(w){return (strengthN()===3&&w.minutes3)?w.minutes3:w.minutes}
@@ -1044,9 +1065,11 @@ function viewTrain(){
     }
     card.appendChild(el('div',{class:'row sp'},[el('h2',{text:(exAll?'✅ ':'')+ex.name}),
       el('div',{class:'row'},[el('span',{class:'mut',text:ex.sets+' × '+ex.reps}),el('button',{class:'ic sm',text:'?',onclick:function(){mediaWrap.classList.toggle('hidden')}})])]));
-    var prev=lastWeight(ex.id,active.date);
-    var hint=prev!=null?'Vorige keer: '+prev+' kg':(ex.weight?'Startgewicht: '+ex.weight+' kg':'');
-    if(hint)card.appendChild(el('div',{class:'mut',style:'margin-top:2px',text:hint}));
+    var sug=suggest(ex,active.date),prev=sug?sug.next:null;
+    var bodyw=!ex.weight&&!/dumbbell|halter|kabel|leg |hip|squat|deadlift|press|row|curl|pulldown|extension|dips/i.test(ex.name);
+    var hint=sug?(sug.up?('Vorige keer '+sug.prev+' kg, alles gehaald → probeer '+sug.next+' kg'):('Vorige keer: '+sug.prev+' kg')):(ex.weight?'Startgewicht: '+ex.weight+' kg':'');
+    if(!sug&&!ex.weight&&!bodyw&&!/^warming/i.test(ex.name))hint='Benchmark: kies een gewicht waarmee je de laatste herhaling net haalt.';
+    if(hint)card.appendChild(el('div',{class:sug&&sug.up?'note':'mut',style:'margin-top:2px',text:hint}));
     card.appendChild(mediaWrap);
     for(var i=0;i<ex.sets;i++){(function(i){
       var cur=(l0.ex&&l0.ex[ex.id]&&l0.ex[ex.id][i])||{w:'',r:'',d:false};
