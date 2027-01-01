@@ -109,6 +109,9 @@ label{font-size:12px;color:var(--mut);display:block;margin-top:8px}
 .wkrow button b{display:block;font-size:16px}
 .wkrow button.cur{background:var(--acc);color:#04251a}
 .wkrow button.td{outline:1px solid var(--acc)}
+.seg{display:flex;background:#0f121a;border:1px solid var(--line);border-radius:14px;padding:3px;gap:3px}
+.seg button{background:none;min-height:34px;padding:6px 12px;font-size:14px;color:var(--mut);border-radius:11px}
+.seg button.on{background:var(--acc);color:#04251a;font-weight:700}
 .typebtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:8px;padding:12px;font-size:16px}
 .typebtn .e{font-size:26px}
 </style>
@@ -126,12 +129,12 @@ label{font-size:12px;color:var(--mut);display:block;margin-top:8px}
 'use strict';
 var SEED = {
  "v": 2,
- "_readme": "Data voor de trainingsapp. Wijzigt Claude iets aan workouts/runTypes: zet plan_t op Date.now() (ms). Nieuwe of gewijzigde run/move/log: zet t op Date.now() (ms), anders wint de telefoon. Verwijderen van een run = del:true + nieuwe t. moves[ 'weekstartMaandag|workoutId' ] = {d:'YYYY-MM-DD' of null, t}. runs[] = {id,type(runType id),date,done,t}. Kracht schuift mee met hardlopen, nooit andersom.",
+ "_readme": "Data voor de trainingsapp. Wijzigt Claude iets aan workouts/runTypes: zet plan_t op Date.now() (ms). Nieuwe of gewijzigde run/move/log: zet t op Date.now() (ms), anders wint de telefoon. Verwijderen van een run = del:true + nieuwe t. moves[ 'weekstartMaandag|workoutId' ] = {d:'YYYY-MM-DD' of null, t}. runs[] = {id,type(runType id),date,done,t}. Kracht schuift mee met hardlopen, nooit andersom. Instelling settings.n = 3 of 4 krachttrainingen per week (met t). Bij n=3 vervalt elke workout met only4:true en krijgen oefeningen met mode:'3' een plek; mode:'4' alleen bij 4.",
  "plan_t": 1,
  "workouts": [
   {
    "id": "kracht-push",
-   "name": "Home B – Bovenlichaam (50 min)",
+   "name": "Home B – Bovenlichaam",
    "weekday": 0,
    "minutes": 50,
    "kind": "other",
@@ -233,12 +236,32 @@ var SEED = {
      "weight": 0,
      "media": "",
      "img": "Cable_Crunch"
+    },
+    {
+     "id": "homeB-12",
+     "name": "Pallof press (kabel)",
+     "sets": 3,
+     "reps": "10 per kant",
+     "weight": 0,
+     "media": "",
+     "img": "Pallof_Press",
+     "mode": "3"
+    },
+    {
+     "id": "homeB-13",
+     "name": "Side plank",
+     "sets": 2,
+     "reps": "30-45 sec per kant",
+     "weight": 0,
+     "media": "",
+     "mode": "3"
     }
-   ]
+   ],
+   "minutes3": 60
   },
   {
    "id": "kracht-kort",
-   "name": "Kort – Core en schouders (30 min)",
+   "name": "Kort – Core en schouders",
    "weekday": 2,
    "minutes": 30,
    "kind": "other",
@@ -322,11 +345,12 @@ var SEED = {
      "media": "",
      "img": "Dead_Bug"
     }
-   ]
+   ],
+   "only4": true
   },
   {
    "id": "kracht-benen",
-   "name": "Home A – Onderlichaam (50 min)",
+   "name": "Home A – Onderlichaam",
    "weekday": 3,
    "minutes": 50,
    "kind": "legs",
@@ -403,6 +427,26 @@ var SEED = {
      "img": "Calf_Raise_On_A_Dumbbell"
     },
     {
+     "id": "homeA-11",
+     "name": "Banded zijwaartse stappen (heup)",
+     "sets": 2,
+     "reps": "12 per kant",
+     "weight": 0,
+     "media": "",
+     "img": "Monster_Walk",
+     "mode": "3"
+    },
+    {
+     "id": "homeA-12",
+     "name": "Zijliggende heupabductie",
+     "sets": 2,
+     "reps": "12-15 per kant",
+     "weight": 0,
+     "media": "",
+     "img": "Side_Leg_Raises",
+     "mode": "3"
+    },
+    {
      "id": "homeA-9",
      "name": "Ab wheel",
      "sets": 3,
@@ -420,11 +464,12 @@ var SEED = {
      "media": "",
      "img": "Plank"
     }
-   ]
+   ],
+   "minutes3": 55
   },
   {
    "id": "kracht-lang",
-   "name": "Lang – Full body (70 min)",
+   "name": "Lang – Full body",
    "weekday": 4,
    "minutes": 70,
    "kind": "long",
@@ -580,7 +625,11 @@ var SEED = {
  ],
  "runs": [],
  "moves": {},
- "logs": {}
+ "logs": {},
+ "settings": {
+  "n": 4,
+  "t": 0
+ }
 };
 
 // ---------- helpers ----------
@@ -627,7 +676,8 @@ function mergeRuns(a,b){var m={};(a||[]).forEach(function(r){m[r.id]=r});
 function merge(a,b){
   var useB=(b.plan_t||0)>(a.plan_t||0), p=useB?b:a;
   return {v:2,_readme:b._readme||a._readme,plan_t:p.plan_t||0,workouts:p.workouts,runTypes:p.runTypes,
-    runs:mergeRuns(a.runs,b.runs),moves:mergeMap(a.moves,b.moves),logs:mergeMap(a.logs,b.logs)};
+    runs:mergeRuns(a.runs,b.runs),moves:mergeMap(a.moves,b.moves),logs:mergeMap(a.logs,b.logs),
+    settings:((b.settings&&(b.settings.t||0))>((a.settings&&a.settings.t)||0))?b.settings:(a.settings||b.settings)};
 }
 
 // ---------- GitHub sync ----------
@@ -688,14 +738,14 @@ function loggedDate(ws,wid){
 function schedule(ws){
   var items=[],taken={},wsI=iso(ws),weI=iso(addDays(ws,6));
   function take(d){taken[d]=(taken[d]||0)+1}
-  function wById(id){return S.workouts.filter(function(x){return x.id===id})[0]}
+  function wById(id){return activeWorkouts().filter(function(x){return x.id===id})[0]}
   // verplaatst vanuit een andere week naar deze week
   Object.keys(S.moves).forEach(function(k){
     var m=S.moves[k],p=k.split('|');if(!m||!m.d||p[0]===wsI)return;
     var w=wById(p[1]);if(w&&m.d>=wsI&&m.d<=weI){items.push({w:w,date:m.d,manual:true,incoming:true,moveKey:k});take(m.d)}
   });
   var rest=[];
-  S.workouts.forEach(function(w){
+  activeWorkouts().forEach(function(w){
     var ld=loggedDate(ws,w.id),mk=wsI+'|'+w.id,m=S.moves[mk];
     if(ld){items.push({w:w,date:ld,fixed:true,moveKey:mk});take(ld)}
     else if(m&&m.d){items.push({w:w,date:m.d,manual:true,moveKey:mk});take(m.d)}
@@ -730,7 +780,7 @@ function todaysDefault(){
   var t=iso(new Date()),ss=sessionsFor(t);
   if(ss.length)return {date:t,wid:ss[0].w.id};
   for(var i=1;i<14;i++){var d=iso(addDays(new Date(),i)),s=sessionsFor(d);if(s.length)return {date:d,wid:s[0].w.id}}
-  return S.workouts.length?{date:t,wid:S.workouts[0].id}:null;
+  return activeWorkouts().length?{date:t,wid:activeWorkouts()[0].id}:null;
 }
 function lastWeight(exId,beforeISO){
   var best=null,bd='';
@@ -738,6 +788,17 @@ function lastWeight(exId,beforeISO){
     var sets=S.logs[k].ex&&S.logs[k].ex[exId];if(!sets)continue;
     for(var i=sets.length-1;i>=0;i--){if(sets[i]&&sets[i].w!==''&&sets[i].w!=null){if(d>bd){bd=d;best=sets[i].w}break}}}
   return best;
+}
+function strengthN(){return (S.settings&&S.settings.n===3)?3:4}
+function activeWorkouts(){var n=strengthN();return S.workouts.filter(function(w){return !(n===3&&w.only4)})}
+function exercisesOf(w){var n=strengthN();return w.exercises.filter(function(x){return !(n===3&&x.mode==='4')&&!(n===4&&x.mode==='3')})}
+function minutesOf(w){return (strengthN()===3&&w.minutes3)?w.minutes3:w.minutes}
+function setStrengthN(n){S.settings={n:n,t:now()};save();render()}
+function strengthToggle(){
+  var n=strengthN(),seg=el('div',{class:'seg'});
+  [3,4].forEach(function(x){seg.appendChild(el('button',{class:x===n?'on':'',text:String(x),onclick:function(){if(x!==n)setStrengthN(x)}}))});
+  return el('div',{class:'card'},[el('div',{class:'row sp'},[el('b',{text:'Krachttrainingen per week'}),seg]),
+    el('div',{class:'mut',style:'margin-top:6px',text:n===3?'De korte training van woensdag is verwerkt in Home A en B. Vrijdag blijft staan.':'Vier trainingen: Home A, Home B, Kort en de lange op vrijdag.'})]);
 }
 function ensureLog(key){if(!S.logs[key])S.logs[key]={done:false,ex:{},t:0};return S.logs[key]}
 
@@ -838,7 +899,7 @@ function heroCard(){
   if(h.kind==='str'){
     var w=h.it.w;
     box=el('div',{class:'hero'},[el('span',{class:'tag',text:tag}),el('h3',{text:w.name}),
-      el('div',{class:'meta',text:(w.minutes?w.minutes+' min · ':'')+w.exercises.length+' oefeningen'})]);
+      el('div',{class:'meta',text:(minutesOf(w)?minutesOf(w)+' min · ':'')+exercisesOf(w).length+' oefeningen'})]);
     if(h.it.note)box.appendChild(el('div',{class:'meta note',text:'↪ '+h.it.note}));
     box.appendChild(el('button',{text:'Start training',onclick:function(){active={date:h.di,wid:w.id};tab='train';render()}}));
   }else{
@@ -881,6 +942,7 @@ function viewWeek(){
       el('button',{class:'ic',text:'›',onclick:function(){weekStart=addDays(weekStart,7);render()}})])]));
   app.appendChild(heroCard());
   app.appendChild(overviewCard(ws,sch,runs));
+  app.appendChild(strengthToggle());
 
   // weekoverzicht
   var strip=el('div',{class:'strip'}),cards={};
@@ -917,7 +979,7 @@ function viewWeek(){
       var w=it.w,l=S.logs[di+'|'+w.id],done=l&&l.done;
       var chip=el('div',{class:'chip'+(done?' done':'')});
       chip.appendChild(el('div',{class:'em',text:done?'✅':'💪'}));
-      var info=el('div',{class:'grow'},[el('b',{text:w.name}),el('span',{class:'mut',text:w.exercises.length+' oefeningen'})]);
+      var info=el('div',{class:'grow'},[el('b',{text:w.name}),el('span',{class:'mut',text:exercisesOf(w).length+' oefeningen'})]);
       if(it.note)info.appendChild(el('div',{class:'note',text:'↪ '+it.note}));
       if(it.manual)info.appendChild(el('div',{class:'mut',text:it.incoming?'Verplaatst vanuit een andere week':'Handmatig verplaatst'}));
       chip.appendChild(info);
@@ -946,19 +1008,19 @@ function viewTrain(){
   var key=active.date+'|'+w.id,l0=S.logs[key]||{done:false,ex:{}};
   var d=parse(active.date);
   var sel=el('select');
-  S.workouts.forEach(function(x){var o=el('option',{value:x.id,text:x.name});if(x.id===w.id)o.selected=true;sel.appendChild(o)});
+  activeWorkouts().concat(activeWorkouts().indexOf(w)<0?[w]:[]).forEach(function(x){var o=el('option',{value:x.id,text:x.name});if(x.id===w.id)o.selected=true;sel.appendChild(o)});
   sel.addEventListener('change',function(){active={date:active.date,wid:sel.value};render()});
   var dt=el('input',{type:'date',value:active.date});
   dt.addEventListener('change',function(){if(dt.value){active={date:dt.value,wid:active.wid};render()}});
   app.appendChild(el('div',{class:'card'},[el('div',{class:'row'},[sel,dt])]));
 
   var total=0,ticked=0;
-  w.exercises.forEach(function(ex){var sets=(l0.ex&&l0.ex[ex.id])||[];
+  exercisesOf(w).forEach(function(ex){var sets=(l0.ex&&l0.ex[ex.id])||[];
     for(var i=0;i<ex.sets;i++){total++;if(sets[i]&&sets[i].d)ticked++}});
   var pct=total?Math.round(ticked/total*100):0;
-  app.appendChild(el('div',{class:'card sticky'},[el('div',{class:'row sp'},[el('b',{text:w.name}),el('span',{class:'mut',text:ticked+'/'+total+' sets'})]),el('div',{class:'mut',text:fmtDate(d)+(w.minutes?' · '+w.minutes+' min':'')}),el('div',{class:'prog'},[el('div',{style:'width:'+pct+'%'})])]));
+  app.appendChild(el('div',{class:'card sticky'},[el('div',{class:'row sp'},[el('b',{text:w.name}),el('span',{class:'mut',text:ticked+'/'+total+' sets'})]),el('div',{class:'mut',text:fmtDate(d)+(minutesOf(w)?' · '+minutesOf(w)+' min':'')}),el('div',{class:'prog'},[el('div',{style:'width:'+pct+'%'})])]));
 
-  w.exercises.forEach(function(ex){
+  exercisesOf(w).forEach(function(ex){
     var exSets=(l0.ex&&l0.ex[ex.id])||[],exAll=true,vol=0,reps=0,wsum=0,wn=0;
     for(var q=0;q<ex.sets;q++){
       var st=exSets[q];
@@ -1017,6 +1079,7 @@ function viewTrain(){
 
 function viewPlan(){
   title.textContent='Schema';
+  app.appendChild(strengthToggle());
   // sync
   var sc=el('div',{class:'card'});
   sc.appendChild(el('h2',{text:'Synchronisatie (GitHub)'}));
@@ -1071,6 +1134,8 @@ function viewPlan(){
     card.appendChild(el('label',{text:'Naam'}));card.appendChild(nm);
     card.appendChild(el('div',{class:'g2'},[el('div',null,[el('label',{text:'Standaarddag'}),wd]),el('div',null,[el('label',{text:'Minuten'}),mi])]));
     card.appendChild(el('label',{text:'Soort (bepaalt hoe hij meeschuift met hardlopen)'}));card.appendChild(kd);
+    var o4=el('input',{type:'checkbox'});o4.checked=!!w.only4;o4.addEventListener('change',function(){w.only4=o4.checked;planTouch()});
+    card.appendChild(el('div',{class:'row',style:'margin-top:10px'},[o4,el('span',{class:'mut',text:'Alleen bij 4 krachttrainingen'})]));
     w.exercises.forEach(function(ex,ei){
       var b=el('div',{class:'ex-edit'});
       var n=el('input',{value:ex.name,placeholder:'Oefening'});n.addEventListener('input',function(){ex.name=n.value;planTouch()});
@@ -1078,9 +1143,12 @@ function viewPlan(){
       var r=el('input',{value:ex.reps});r.addEventListener('input',function(){ex.reps=r.value;planTouch()});
       var g=el('input',{type:'number',value:ex.weight,inputmode:'decimal',step:'0.5'});g.addEventListener('input',function(){ex.weight=+g.value||0;planTouch()});
       var m=el('input',{value:ex.media,placeholder:'https://… plaatje (.jpg/.gif) of filmpje (.mp4)'});m.addEventListener('input',function(){ex.media=m.value.trim();planTouch()});
+      var md=el('select');[['','Altijd'],['3','Alleen bij 3 trainingen'],['4','Alleen bij 4 trainingen']].forEach(function(pp){var oo=el('option',{value:pp[0],text:pp[1]});if((ex.mode||'')===pp[0])oo.selected=true;md.appendChild(oo)});
+      md.addEventListener('change',function(){if(md.value)ex.mode=md.value;else delete ex.mode;planTouch()});
       b.appendChild(n);
       b.appendChild(el('div',{class:'g'},[el('div',null,[el('label',{text:'Sets'}),s]),el('div',null,[el('label',{text:'Herhalingen'}),r]),el('div',null,[el('label',{text:'Start kg'}),g])]));
       b.appendChild(el('label',{text:'Plaatje/filmpje (link)'}));b.appendChild(m);
+      b.appendChild(el('label',{text:'Zichtbaar'}));b.appendChild(md);
       b.appendChild(el('div',{class:'row sp',style:'margin-top:6px'},[
         el('span',{class:'row'},[
           el('button',{class:'sm',text:'↑',onclick:function(){if(ei>0){var t=w.exercises,x=t[ei];t[ei]=t[ei-1];t[ei-1]=x;planTouch();render()}}}),
