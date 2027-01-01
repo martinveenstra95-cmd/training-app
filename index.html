@@ -11,23 +11,23 @@
 <title>Training</title>
 <link rel="apple-touch-icon" id="touchicon" href="">
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--card2:#273449;--txt:#f1f5f9;--mut:#94a3b8;--acc:#22c55e;--acc2:#3b82f6;--red:#ef4444}
+:root{--bg:#0f172a;--card:#1e293b;--card2:#273449;--txt:#f1f5f9;--mut:#94a3b8;--acc:#22c55e;--acc2:#3b82f6;--red:#ef4444;--amb:#f59e0b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{padding:env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom))}
-header{padding:16px 16px 8px;display:flex;align-items:center;justify-content:space-between}
+header{padding:16px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 h1{font-size:22px;margin:0}
 h2{font-size:18px;margin:0 0 8px}
 main{padding:0 12px}
 .card{background:var(--card);border-radius:14px;padding:12px;margin:10px 0}
-button,select,input{font:inherit;color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
 button{background:var(--card2);border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
 button.pri{background:var(--acc);color:#04210f;font-weight:600}
 button.blue{background:var(--acc2)}
 button.danger{background:transparent;color:var(--red)}
 button.sm{padding:6px 10px;font-size:14px}
-input,select{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px;width:100%}
-input[type=checkbox]{width:28px;height:28px;accent-color:var(--acc)}
+input,select,textarea{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px;width:100%}
+input[type=checkbox]{width:28px;height:28px;accent-color:var(--acc);flex:none}
 nav{position:fixed;left:0;right:0;bottom:0;background:#0b1220;display:flex;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #1e293b}
 nav button{flex:1;background:none;border-radius:0;padding:12px 4px;color:var(--mut);font-size:13px}
 nav button.on{color:var(--acc)}
@@ -37,9 +37,13 @@ nav button span{display:block;font-size:22px}
 .mut{color:var(--mut);font-size:14px}
 .day{border-left:4px solid #334155}
 .day.today{border-left-color:var(--acc)}
-.chip{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border-radius:10px;padding:10px;margin-top:8px}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card2);border-radius:10px;padding:10px;margin-top:8px}
 .chip.done{opacity:.6}
 .chip b{display:block}
+.chip.run{border-left:4px solid var(--acc2)}
+.chip.run.hard{border-left-color:var(--amb)}
+.chip .grow{flex:1;min-width:0}
+.note{color:var(--amb);font-size:13px;margin-top:2px}
 .setrow{display:grid;grid-template-columns:28px 1fr 1fr 34px;gap:8px;align-items:center;margin-top:6px}
 .setrow .n{color:var(--mut);text-align:center}
 .lab{display:grid;grid-template-columns:28px 1fr 1fr 34px;gap:8px;font-size:12px;color:var(--mut)}
@@ -53,11 +57,15 @@ a{color:var(--acc2)}
 .hidden{display:none}
 .ex-edit{background:var(--card2);border-radius:10px;padding:10px;margin-top:8px}
 .ex-edit .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
-label{font-size:12px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+label{font-size:12px;color:var(--mut);display:block;margin-top:6px}
+.add{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:12px;padding:4px 8px;border-radius:12px;background:var(--card2);color:var(--mut);white-space:nowrap}
+.pill.ok{color:var(--acc)}.pill.err{color:var(--red)}.pill.busy{color:var(--amb)}
 </style>
 </head>
 <body>
-<header><h1 id="title">Training</h1><div id="hdr"></div></header>
+<header><h1 id="title">Training</h1><div id="hdr" class="row"></div></header>
 <main id="app"></main>
 <nav>
   <button data-t="week"><span>📅</span>Week</button>
@@ -67,6 +75,251 @@ label{font-size:12px;color:var(--mut)}
 <script>
 (function(){
 'use strict';
+var SEED = {
+ "v": 2,
+ "_readme": "Data voor de trainingsapp. Wijzigt Claude iets aan workouts/runTypes: zet plan_t op Date.now() (ms). Nieuwe of gewijzigde run/move/log: zet t op Date.now() (ms), anders wint de telefoon. Verwijderen van een run = del:true + nieuwe t. moves[ 'weekstartMaandag|workoutId' ] = {d:'YYYY-MM-DD' of null, t}. runs[] = {id,type(runType id),date,done,t}. Kracht schuift mee met hardlopen, nooit andersom.",
+ "plan_t": 1,
+ "workouts": [
+  {
+   "id": "kracht-push",
+   "name": "Kracht Push (50 min)",
+   "weekday": 0,
+   "minutes": 50,
+   "kind": "other",
+   "exercises": [
+    {
+     "id": "push-1",
+     "name": "Bankdrukken",
+     "sets": 3,
+     "reps": "8-10",
+     "weight": 40,
+     "media": ""
+    },
+    {
+     "id": "push-2",
+     "name": "Schouderpers",
+     "sets": 3,
+     "reps": "8-10",
+     "weight": 20,
+     "media": ""
+    },
+    {
+     "id": "push-3",
+     "name": "Schuine dumbbellpers",
+     "sets": 3,
+     "reps": "10",
+     "weight": 16,
+     "media": ""
+    },
+    {
+     "id": "push-4",
+     "name": "Triceps dips",
+     "sets": 3,
+     "reps": "10-12",
+     "weight": 0,
+     "media": ""
+    },
+    {
+     "id": "push-5",
+     "name": "Zijwaartse raises",
+     "sets": 3,
+     "reps": "12-15",
+     "weight": 6,
+     "media": ""
+    }
+   ]
+  },
+  {
+   "id": "kracht-kort",
+   "name": "Kracht Kort (30 min)",
+   "weekday": 2,
+   "minutes": 30,
+   "kind": "other",
+   "exercises": [
+    {
+     "id": "kort-1",
+     "name": "Goblet squat",
+     "sets": 3,
+     "reps": "10",
+     "weight": 16,
+     "media": ""
+    },
+    {
+     "id": "kort-2",
+     "name": "Push-ups",
+     "sets": 3,
+     "reps": "max",
+     "weight": 0,
+     "media": ""
+    },
+    {
+     "id": "kort-3",
+     "name": "Roeien met dumbbell",
+     "sets": 3,
+     "reps": "10",
+     "weight": 16,
+     "media": ""
+    },
+    {
+     "id": "kort-4",
+     "name": "Plank",
+     "sets": 3,
+     "reps": "40 sec",
+     "weight": 0,
+     "media": ""
+    }
+   ]
+  },
+  {
+   "id": "kracht-benen",
+   "name": "Kracht Benen (50 min)",
+   "weekday": 3,
+   "minutes": 50,
+   "kind": "legs",
+   "exercises": [
+    {
+     "id": "benen-1",
+     "name": "Squat",
+     "sets": 3,
+     "reps": "6-8",
+     "weight": 60,
+     "media": ""
+    },
+    {
+     "id": "benen-2",
+     "name": "Roemeense deadlift",
+     "sets": 3,
+     "reps": "8-10",
+     "weight": 60,
+     "media": ""
+    },
+    {
+     "id": "benen-3",
+     "name": "Lunges",
+     "sets": 3,
+     "reps": "10 per been",
+     "weight": 10,
+     "media": ""
+    },
+    {
+     "id": "benen-4",
+     "name": "Kuitheffen",
+     "sets": 3,
+     "reps": "12-15",
+     "weight": 30,
+     "media": ""
+    },
+    {
+     "id": "benen-5",
+     "name": "Plank",
+     "sets": 3,
+     "reps": "45 sec",
+     "weight": 0,
+     "media": ""
+    }
+   ]
+  },
+  {
+   "id": "kracht-lang",
+   "name": "Kracht Pull lang (70 min)",
+   "weekday": 5,
+   "minutes": 70,
+   "kind": "long",
+   "exercises": [
+    {
+     "id": "lang-1",
+     "name": "Optrekken",
+     "sets": 4,
+     "reps": "6-8",
+     "weight": 0,
+     "media": ""
+    },
+    {
+     "id": "lang-2",
+     "name": "Roeien met halter",
+     "sets": 4,
+     "reps": "8-10",
+     "weight": 40,
+     "media": ""
+    },
+    {
+     "id": "lang-3",
+     "name": "Lat pulldown",
+     "sets": 3,
+     "reps": "10",
+     "weight": 45,
+     "media": ""
+    },
+    {
+     "id": "lang-4",
+     "name": "Face pulls",
+     "sets": 3,
+     "reps": "12-15",
+     "weight": 15,
+     "media": ""
+    },
+    {
+     "id": "lang-5",
+     "name": "Biceps curls",
+     "sets": 3,
+     "reps": "10-12",
+     "weight": 10,
+     "media": ""
+    },
+    {
+     "id": "lang-6",
+     "name": "Hammer curls",
+     "sets": 3,
+     "reps": "10-12",
+     "weight": 10,
+     "media": ""
+    },
+    {
+     "id": "lang-7",
+     "name": "Dead bug",
+     "sets": 3,
+     "reps": "10",
+     "weight": 0,
+     "media": ""
+    }
+   ]
+  }
+ ],
+ "runTypes": [
+  {
+   "id": "run-kort",
+   "name": "Kort loopje",
+   "detail": "6 km · 5:30/km",
+   "hard": false,
+   "icon": "🏃"
+  },
+  {
+   "id": "run-interval",
+   "name": "Interval",
+   "detail": "6× 2 min · 4:20/km",
+   "hard": true,
+   "icon": "⚡"
+  },
+  {
+   "id": "run-lang",
+   "name": "Lange duurloop",
+   "detail": "15 km · 5:40/km",
+   "hard": true,
+   "icon": "🌲"
+  },
+  {
+   "id": "zwift",
+   "name": "Zwift fietsen",
+   "detail": "",
+   "hard": false,
+   "icon": "🚴"
+  }
+ ],
+ "runs": [],
+ "moves": {},
+ "logs": {}
+};
+
 // ---------- helpers ----------
 var DAYS=['Ma','Di','Wo','Do','Vr','Za','Zo'];
 var DAYS_LONG=['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
@@ -76,143 +329,230 @@ function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
 function monday(d){var x=new Date(d);x.setHours(0,0,0,0);var w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x}
 function uid(){return 'x'+Math.random().toString(36).slice(2,9)}
+function now(){return Date.now()}
 function el(tag,attrs,kids){var e=document.createElement(tag);
   if(attrs)for(var k in attrs){if(k==='class')e.className=attrs[k];else if(k==='text')e.textContent=attrs[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}
   (kids||[]).forEach(function(c){if(c!=null)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
 function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
 function ytSearch(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' uitvoering oefening')}
+function fmtDate(d){return DAYS[(d.getDay()+6)%7]+' '+d.getDate()+'/'+(d.getMonth()+1)}
+function canon(o){if(Array.isArray(o))return '['+o.map(canon).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+canon(o[k])}).join(',')+'}';return JSON.stringify(o)}
+function b64enc(str){var b=new TextEncoder().encode(str),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s)}
+function b64dec(b){var s=atob(b.replace(/\s/g,'')),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new TextDecoder().decode(u)}
 
 // ---------- state ----------
-var KEY='trainingsapp.v1';
-function defaults(){
-  return {
-    workouts:[
-      {id:'w1',name:'Training A – Push',weekday:0,exercises:[
-        {id:uid(),name:'Bankdrukken',sets:3,reps:'8-10',weight:40,media:''},
-        {id:uid(),name:'Schouderpers',sets:3,reps:'8-10',weight:20,media:''},
-        {id:uid(),name:'Triceps dips',sets:3,reps:'10-12',weight:0,media:''},
-        {id:uid(),name:'Zijwaartse raises',sets:3,reps:'12-15',weight:6,media:''}]},
-      {id:'w2',name:'Training B – Pull',weekday:2,exercises:[
-        {id:uid(),name:'Optrekken',sets:3,reps:'6-8',weight:0,media:''},
-        {id:uid(),name:'Roeien met halter',sets:3,reps:'8-10',weight:40,media:''},
-        {id:uid(),name:'Face pulls',sets:3,reps:'12-15',weight:15,media:''},
-        {id:uid(),name:'Biceps curls',sets:3,reps:'10-12',weight:10,media:''}]},
-      {id:'w3',name:'Training C – Benen',weekday:4,exercises:[
-        {id:uid(),name:'Squat',sets:3,reps:'6-8',weight:60,media:''},
-        {id:uid(),name:'Roemeense deadlift',sets:3,reps:'8-10',weight:60,media:''},
-        {id:uid(),name:'Lunges',sets:3,reps:'10 per been',weight:10,media:''},
-        {id:uid(),name:'Kuitheffen',sets:3,reps:'12-15',weight:30,media:''}]}
-    ],
-    moves:{},   // "weekStartISO|workoutId" -> dateISO
-    logs:{}     // "dateISO|workoutId" -> {done:bool, ex:{exId:[{w,r,d}]}}
-  };
-}
+var KEY='trainingsapp.v2', TKEY='trainingsapp.token', RKEY='trainingsapp.repo';
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
-if(!S||!S.workouts)S=defaults();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S||!S.workouts)S=JSON.parse(JSON.stringify(SEED));
+S.runs=S.runs||[];S.moves=S.moves||{};S.logs=S.logs||{};S.runTypes=S.runTypes||[];
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var pushTimer=null;
+function save(){saveLocal();clearTimeout(pushTimer);pushTimer=setTimeout(sync,2000)}
+function planTouch(){S.plan_t=now();save()}
 
-var tab='week', weekStart=monday(new Date()), active=null; // active:{date,wid}
+var tab='week', weekStart=monday(new Date()), active=null;
 
-// ---------- schedule logic ----------
-function dateOf(wid,ws){ // date this workout occurs in week starting ws
-  var w=S.workouts.filter(function(x){return x.id===wid})[0]; if(!w)return null;
-  var k=iso(ws)+'|'+wid;
-  if(S.moves[k])return S.moves[k];
-  return iso(addDays(ws,w.weekday));
+// ---------- merge (nieuwste t wint; plan als geheel) ----------
+function mergeMap(a,b){var o={},k;a=a||{};b=b||{};
+  for(k in a)o[k]=a[k];
+  for(k in b){if(!o[k]||(b[k].t||0)>(o[k].t||0))o[k]=b[k]}
+  return o}
+function mergeRuns(a,b){var m={};(a||[]).forEach(function(r){m[r.id]=r});
+  (b||[]).forEach(function(r){if(!m[r.id]||(r.t||0)>(m[r.id].t||0))m[r.id]=r});
+  return Object.keys(m).map(function(k){return m[k]})}
+function merge(a,b){
+  var useB=(b.plan_t||0)>(a.plan_t||0), p=useB?b:a;
+  return {v:2,_readme:b._readme||a._readme,plan_t:p.plan_t||0,workouts:p.workouts,runTypes:p.runTypes,
+    runs:mergeRuns(a.runs,b.runs),moves:mergeMap(a.moves,b.moves),logs:mergeMap(a.logs,b.logs)};
 }
-function sessionsFor(dateISO){
-  var ws=monday(parse(dateISO)),out=[];
-  S.workouts.forEach(function(w){ if(dateOf(w.id,ws)===dateISO)out.push(w) });
-  return out;
+
+// ---------- GitHub sync ----------
+var SY={token:localStorage.getItem(TKEY)||'',repo:localStorage.getItem(RKEY)||'martinveenstra95-cmd/training-data',busy:false,dirty:false,status:'off',msg:'',last:''};
+function api(method,body){
+  return fetch('https://api.github.com/repos/'+SY.repo+'/contents/data.json',{method:method,cache:'no-store',
+    headers:{'Authorization':'Bearer '+SY.token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
+    body:body?JSON.stringify(body):undefined});
 }
-function log(dateISO,wid){var k=dateISO+'|'+wid;if(!S.logs[k])S.logs[k]={done:false,ex:{}};return S.logs[k]}
+async function sync(){
+  if(!SY.token){SY.status='off';paintPill();return}
+  if(SY.busy){SY.dirty=true;return}
+  SY.busy=true;SY.status='busy';paintPill();
+  try{
+    for(var attempt=0;attempt<3;attempt++){
+      var r=await api('GET'),sha=null,remote=null;
+      if(r.status===404){remote=null}
+      else if(r.status===401||r.status===403)throw new Error('Token niet (meer) geldig of geen rechten ('+r.status+')');
+      else if(!r.ok)throw new Error('GitHub antwoordt '+r.status);
+      else{var j=await r.json();sha=j.sha;remote=JSON.parse(b64dec(j.content))}
+      var merged=remote?merge(S,remote):S;
+      var changedLocal=canon(merged)!==canon(S);
+      S=merged;saveLocal();
+      if(!remote||canon(remote)!==canon(S)){
+        var body={message:'Sync vanuit app',content:b64enc(JSON.stringify(S,null,1))};
+        if(sha)body.sha=sha;
+        var p=await api('PUT',body);
+        if(p.status===409||p.status===422){continue}
+        if(!p.ok)throw new Error('Opslaan mislukt ('+p.status+')');
+      }
+      SY.status='ok';SY.msg='';SY.last=new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+      if(changedLocal&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render();
+      break;
+    }
+  }catch(e){SY.status='err';SY.msg=String(e.message||e)}
+  SY.busy=false;paintPill();
+  if(SY.dirty){SY.dirty=false;sync()}
+}
+function paintPill(){
+  var p=document.getElementById('pill');if(!p)return;
+  var m={off:['Niet gekoppeld',''],busy:['Synchroniseren…','busy'],ok:['✓ Gesynct '+SY.last,'ok'],err:['⚠ Sync mislukt','err']}[SY.status];
+  p.textContent=m[0];p.className='pill '+m[1];
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
+
+// ---------- planning ----------
+function runType(id){return S.runTypes.filter(function(t){return t.id===id})[0]}
+function liveRuns(){return S.runs.filter(function(r){return !r.del})}
+function hardRunOn(dateISO){
+  var rs=liveRuns().filter(function(r){return r.date===dateISO&&runType(r.type)&&runType(r.type).hard});
+  return rs.length?runType(rs[0].type).name:null;
+}
+function loggedDate(ws,wid){
+  for(var i=0;i<7;i++){var di=iso(addDays(ws,i)),l=S.logs[di+'|'+wid];
+    if(l){if(l.done)return di;var any=false;for(var k in l.ex)(l.ex[k]||[]).forEach(function(s){if(s&&s.d)any=true});if(any)return di}}
+  return null;
+}
+function schedule(ws){
+  var items=[],taken={},wsI=iso(ws);
+  function take(d){taken[d]=(taken[d]||0)+1}
+  var rest=[];
+  S.workouts.forEach(function(w){
+    var ld=loggedDate(ws,w.id),m=S.moves[wsI+'|'+w.id];
+    if(ld){items.push({w:w,date:ld,fixed:true});take(ld)}
+    else if(m&&m.d){items.push({w:w,date:m.d,manual:true});take(m.d)}
+    else rest.push(w);
+  });
+  var prio={legs:0,long:1,other:2};
+  rest.sort(function(a,b){return (prio[a.kind||'other']-prio[b.kind||'other'])||(a.weekday-b.weekday)});
+  rest.forEach(function(w){
+    var kind=w.kind||'other';
+    function blocked(di){
+      var h=hardRunOn(di);
+      if((kind==='legs'||kind==='long')&&h)return 'i.v.m. '+h;
+      if(kind==='legs'){var h2=hardRunOn(iso(addDays(parse(di),1)));if(h2)return 'i.v.m. '+h2+' de volgende dag'}
+      if(taken[di])return 'dag is al bezet';
+      return null;
+    }
+    var offs=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6],pref=w.weekday,chosen=null,reason=null;
+    for(var i=0;i<offs.length;i++){
+      var dIdx=pref+offs[i];if(dIdx<0||dIdx>6)continue;
+      var di=iso(addDays(ws,dIdx)),b=blocked(di);
+      if(i===0&&b)reason=b;
+      if(!b){chosen=di;break}
+    }
+    if(!chosen){chosen=iso(addDays(ws,pref));reason='geen geschikte dag gevonden'}
+    var auto=chosen!==iso(addDays(ws,pref));
+    items.push({w:w,date:chosen,auto:auto,note:auto?('Verschoven '+reason):(reason?('Let op: '+reason):null)});take(chosen);
+  });
+  return items;
+}
+function sessionsFor(dateISO){return schedule(monday(parse(dateISO))).filter(function(i){return i.date===dateISO})}
+function todaysDefault(){
+  var t=iso(new Date()),ss=sessionsFor(t);
+  if(ss.length)return {date:t,wid:ss[0].w.id};
+  for(var i=1;i<14;i++){var d=iso(addDays(new Date(),i)),s=sessionsFor(d);if(s.length)return {date:d,wid:s[0].w.id}}
+  return S.workouts.length?{date:t,wid:S.workouts[0].id}:null;
+}
 function lastWeight(exId,beforeISO){
   var best=null,bd='';
   for(var k in S.logs){var d=k.split('|')[0];if(d>=beforeISO)continue;
-    var sets=S.logs[k].ex[exId];if(!sets)continue;
+    var sets=S.logs[k].ex&&S.logs[k].ex[exId];if(!sets)continue;
     for(var i=sets.length-1;i>=0;i--){if(sets[i]&&sets[i].w!==''&&sets[i].w!=null){if(d>bd){bd=d;best=sets[i].w}break}}}
   return best;
 }
-function fmtDate(d){return DAYS[(d.getDay()+6)%7]+' '+d.getDate()+'/'+(d.getMonth()+1)}
+function ensureLog(key){if(!S.logs[key])S.logs[key]={done:false,ex:{},t:0};return S.logs[key]}
 
 // ---------- views ----------
 var app=document.getElementById('app'),hdr=document.getElementById('hdr'),title=document.getElementById('title');
 function render(){
   document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===tab)});
   app.textContent='';hdr.textContent='';
+  hdr.appendChild(el('span',{id:'pill',class:'pill',onclick:function(){sync()}}));paintPill();
   if(tab==='week')viewWeek();else if(tab==='train')viewTrain();else viewPlan();
+}
+
+function moveDialog(name,fromISO,onPick,onReset){
+  var ws=monday(parse(fromISO));
+  var box=el('div',{class:'card'});
+  box.appendChild(el('h2',{text:'Verplaats "'+name+'"'}));
+  box.appendChild(el('div',{class:'mut',text:'Kies een andere dag in deze week.'}));
+  var days=el('div',{class:'days'});
+  for(var i=0;i<7;i++){(function(i){
+    var d=addDays(ws,i),di=iso(d);
+    days.appendChild(el('button',{class:di===fromISO?'on':'',text:DAYS[i]+' '+d.getDate(),onclick:function(){onPick(di);render()}}));
+  })(i)}
+  box.appendChild(days);
+  var r=el('div',{class:'row',style:'margin-top:10px'});
+  if(onReset)r.appendChild(el('button',{class:'sm',text:'Terug naar automatisch',onclick:function(){onReset();render()}}));
+  r.appendChild(el('button',{class:'sm',text:'Annuleer',onclick:render}));
+  box.appendChild(r);
+  app.textContent='';app.appendChild(box);
 }
 
 function viewWeek(){
   title.textContent='Week';
-  var we=addDays(weekStart,6);
-  hdr.appendChild(el('div',{class:'row'},[
-    el('button',{class:'sm',text:'‹',onclick:function(){weekStart=addDays(weekStart,-7);render()}}),
-    el('button',{class:'sm',text:'Vandaag',onclick:function(){weekStart=monday(new Date());render()}}),
-    el('button',{class:'sm',text:'›',onclick:function(){weekStart=addDays(weekStart,7);render()}})]));
-  app.appendChild(el('div',{class:'mut',text:fmtDate(weekStart)+' t/m '+fmtDate(we)}));
-  var todayISO=iso(new Date());
+  var ws=weekStart,we=addDays(ws,6),wsI=iso(ws);
+  hdr.appendChild(el('button',{class:'sm',text:'‹',onclick:function(){weekStart=addDays(weekStart,-7);render()}}));
+  hdr.appendChild(el('button',{class:'sm',text:'Nu',onclick:function(){weekStart=monday(new Date());render()}}));
+  hdr.appendChild(el('button',{class:'sm',text:'›',onclick:function(){weekStart=addDays(weekStart,7);render()}}));
+  var sch=schedule(ws),todayISO=iso(new Date());
+  var nRuns=liveRuns().filter(function(r){return r.date>=wsI&&r.date<=iso(we)}).length;
+  app.appendChild(el('div',{class:'mut',text:fmtDate(ws)+' t/m '+fmtDate(we)+' · '+sch.length+' kracht · '+nRuns+' loop/fiets'}));
   for(var i=0;i<7;i++){(function(i){
-    var d=addDays(weekStart,i),di=iso(d);
+    var d=addDays(ws,i),di=iso(d);
     var card=el('div',{class:'card day'+(di===todayISO?' today':'')});
     card.appendChild(el('h2',{text:DAYS_LONG[i]+' '+d.getDate()+'/'+(d.getMonth()+1)}));
-    var ss=sessionsFor(di);
-    if(!ss.length)card.appendChild(el('div',{class:'mut',text:'Rustdag'}));
-    ss.forEach(function(w){
-      var l=log(di,w.id);
-      var chip=el('div',{class:'chip'+(l.done?' done':'')});
-      chip.appendChild(el('div',null,[el('b',{text:(l.done?'✅ ':'')+w.name}),el('span',{class:'mut',text:w.exercises.length+' oefeningen'})]));
+    var runs=liveRuns().filter(function(r){return r.date===di}),strs=sch.filter(function(x){return x.date===di});
+    if(!runs.length&&!strs.length)card.appendChild(el('div',{class:'mut',text:'Rustdag'}));
+    runs.forEach(function(r){
+      var t=runType(r.type)||{name:'?',detail:'',icon:'🏃',hard:false};
+      var cb=el('input',{type:'checkbox'});cb.checked=!!r.done;
+      cb.addEventListener('change',function(){r.done=cb.checked;r.t=now();save();render()});
+      var chip=el('div',{class:'chip run'+(t.hard?' hard':'')+(r.done?' done':'')});
+      chip.appendChild(cb);
+      chip.appendChild(el('div',{class:'grow'},[el('b',{text:t.icon+' '+t.name}),el('span',{class:'mut',text:t.detail||''})]));
+      chip.appendChild(el('button',{class:'sm',text:'⇄',onclick:function(){moveDialog(t.name,di,function(nd){r.date=nd;r.t=now();save()})}}));
+      chip.appendChild(el('button',{class:'sm danger',text:'✕',onclick:function(){if(confirm(t.name+' verwijderen?')){r.del=true;r.t=now();save();render()}}}));
+      card.appendChild(chip);
+    });
+    strs.forEach(function(it){
+      var w=it.w,l=S.logs[di+'|'+w.id],done=l&&l.done;
+      var chip=el('div',{class:'chip'+(done?' done':'')});
+      var info=el('div',{class:'grow'},[el('b',{text:(done?'✅ ':'💪 ')+w.name}),el('span',{class:'mut',text:w.exercises.length+' oefeningen'})]);
+      if(it.note)info.appendChild(el('div',{class:'note',text:'↪ '+it.note}));
+      if(it.manual)info.appendChild(el('div',{class:'mut',text:'Handmatig verplaatst'}));
+      chip.appendChild(info);
       var btns=el('div',{class:'row'});
-      btns.appendChild(el('button',{class:'sm pri',text:l.done?'Bekijk':'Start',onclick:function(){active={date:di,wid:w.id};tab='train';render()}}));
-      btns.appendChild(el('button',{class:'sm',text:'Verplaats',onclick:function(){moveDialog(w,di)}}));
+      btns.appendChild(el('button',{class:'sm pri',text:done?'Bekijk':'Start',onclick:function(){active={date:di,wid:w.id};tab='train';render()}}));
+      btns.appendChild(el('button',{class:'sm',text:'⇄',onclick:function(){
+        moveDialog(w.name,di,function(nd){
+          var ok=di+'|'+w.id,nk=nd+'|'+w.id;
+          if(S.logs[ok]&&nd!==di&&!S.logs[nk]){S.logs[nk]=S.logs[ok];S.logs[nk].t=now();S.logs[ok]={done:false,ex:{},t:now(),moved:true}}
+          S.moves[wsI2(di)+'|'+w.id]={d:nd,t:now()};save();
+        },function(){S.moves[wsI2(di)+'|'+w.id]={d:null,t:now()};save()});
+      }}));
       chip.appendChild(btns);card.appendChild(chip);
     });
+    var add=el('div',{class:'add'});
+    S.runTypes.forEach(function(t){
+      add.appendChild(el('button',{class:'sm',text:'+ '+t.icon+' '+t.name,onclick:function(){
+        S.runs.push({id:uid(),type:t.id,date:di,done:false,t:now()});save();render()}}));
+    });
+    card.appendChild(add);
     app.appendChild(card);
   })(i)}
 }
-
-function moveDialog(w,fromISO){
-  var ws=monday(parse(fromISO));
-  var box=el('div',{class:'card'});
-  box.appendChild(el('h2',{text:'Verplaats "'+w.name+'"'}));
-  box.appendChild(el('div',{class:'mut',text:'Kies een andere dag (deze week) of een exacte datum.'}));
-  var days=el('div',{class:'days'});
-  for(var i=0;i<7;i++){(function(i){
-    var d=addDays(ws,i),di=iso(d);
-    days.appendChild(el('button',{class:di===fromISO?'on':'',text:DAYS[i]+' '+d.getDate(),onclick:function(){doMove(di)}}));
-  })(i)}
-  box.appendChild(days);
-  var inp=el('input',{type:'date',value:fromISO});
-  box.appendChild(el('div',{class:'row',style:'margin-top:10px'},[inp,el('button',{class:'blue',text:'OK',onclick:function(){if(inp.value)doMove(inp.value)}})]));
-  box.appendChild(el('div',{class:'row',style:'margin-top:10px'},[
-    el('button',{class:'sm',text:'Terug naar standaarddag',onclick:function(){delete S.moves[iso(ws)+'|'+w.id];save();render()}}),
-    el('button',{class:'sm',text:'Annuleer',onclick:render})]));
-  function doMove(target){
-    // keep the log with the session if it already has data
-    var oldK=fromISO+'|'+w.id, newK=target+'|'+w.id;
-    if(S.logs[oldK]&&target!==fromISO&&!S.logs[newK]){S.logs[newK]=S.logs[oldK];delete S.logs[oldK]}
-    var targetWs=monday(parse(target));
-    // remove move for old week, set for target week (handles move into another week)
-    delete S.moves[iso(ws)+'|'+w.id];
-    if(iso(targetWs)!==iso(ws)){
-      // hide in old week by moving it out: represent as moved to target date
-      S.moves[iso(ws)+'|'+w.id]=target;
-    } else {
-      S.moves[iso(ws)+'|'+w.id]=target;
-    }
-    save();render();
-  }
-  app.textContent='';app.appendChild(box);
-}
-
-function todaysDefault(){
-  var t=iso(new Date()),ss=sessionsFor(t);
-  if(ss.length)return {date:t,wid:ss[0].id};
-  // next upcoming session
-  for(var i=1;i<14;i++){var d=iso(addDays(new Date(),i)),s=sessionsFor(d);if(s.length)return {date:d,wid:s[0].id}}
-  return S.workouts.length?{date:t,wid:S.workouts[0].id}:null;
-}
+function wsI2(di){return iso(monday(parse(di)))}
 
 function viewTrain(){
   if(!active)active=todaysDefault();
@@ -220,9 +560,8 @@ function viewTrain(){
   if(!active){app.appendChild(el('div',{class:'card',text:'Nog geen training in het schema.'}));return}
   var w=S.workouts.filter(function(x){return x.id===active.wid})[0];
   if(!w){active=null;return viewTrain()}
-  var l=log(active.date,w.id);
+  var key=active.date+'|'+w.id,l0=S.logs[key]||{done:false,ex:{}};
   var d=parse(active.date);
-  // picker of sessions
   var sel=el('select');
   S.workouts.forEach(function(x){var o=el('option',{value:x.id,text:x.name});if(x.id===w.id)o.selected=true;sel.appendChild(o)});
   sel.addEventListener('change',function(){active={date:active.date,wid:sel.value};render()});
@@ -231,27 +570,21 @@ function viewTrain(){
   app.appendChild(el('div',{class:'card'},[el('div',{class:'row'},[sel,dt])]));
 
   var total=0,ticked=0;
-  w.exercises.forEach(function(ex){
-    var sets=l.ex[ex.id]||(l.ex[ex.id]=[]);
-    for(var i=0;i<ex.sets;i++){total++;if(sets[i]&&sets[i].d)ticked++}
-  });
+  w.exercises.forEach(function(ex){var sets=(l0.ex&&l0.ex[ex.id])||[];
+    for(var i=0;i<ex.sets;i++){total++;if(sets[i]&&sets[i].d)ticked++}});
   var pct=total?Math.round(ticked/total*100):0;
-  var bar=el('div',{class:'prog'},[el('div',{style:'width:'+pct+'%'})]);
-  var prog=el('div',{class:'mut',text:fmtDate(d)+' · '+ticked+'/'+total+' sets klaar'});
-  app.appendChild(el('div',{class:'card'},[prog,bar]));
+  app.appendChild(el('div',{class:'card'},[el('div',{class:'mut',text:fmtDate(d)+' · '+w.minutes+' min · '+ticked+'/'+total+' sets klaar'}),el('div',{class:'prog'},[el('div',{style:'width:'+pct+'%'})])]));
 
   w.exercises.forEach(function(ex){
-    var sets=l.ex[ex.id];
     var card=el('div',{class:'card'});
     card.appendChild(el('div',{class:'row sp'},[el('h2',{text:ex.name}),el('span',{class:'mut',text:ex.sets+' × '+ex.reps})]));
     var prev=lastWeight(ex.id,active.date);
     var hint=prev!=null?'Vorige keer: '+prev+' kg':(ex.weight?'Startgewicht: '+ex.weight+' kg':'');
     if(hint)card.appendChild(el('div',{class:'mut',text:hint}));
-    // media
     var mediaWrap=el('div',{class:'media hidden'});
     var url=safeUrl(ex.media);
     if(url){
-      if(/\.(mp4|webm|mov)(\?|$)/i.test(url)){var v=el('video',{src:url,controls:'',playsinline:'',loop:'',muted:''});mediaWrap.appendChild(v)}
+      if(/\.(mp4|webm|mov)(\?|$)/i.test(url))mediaWrap.appendChild(el('video',{src:url,controls:'',playsinline:'',loop:'',muted:''}));
       else mediaWrap.appendChild(el('img',{src:url,alt:ex.name,loading:'lazy'}));
     }
     mediaWrap.appendChild(el('div',null,[el('a',{href:ytSearch(ex.name),target:'_blank',rel:'noopener',text:'▶ Zoek filmpje op YouTube'})]));
@@ -259,17 +592,18 @@ function viewTrain(){
     card.appendChild(mediaWrap);
     card.appendChild(el('div',{class:'lab',style:'margin-top:8px'},[el('span',{text:'Set'}),el('span',{text:'Gewicht (kg)'}),el('span',{text:'Herhalingen'}),el('span',{text:'✓'})]));
     for(var i=0;i<ex.sets;i++){(function(i){
-      var s=sets[i]||(sets[i]={w:'',r:'',d:false});
-      var wi=el('input',{type:'number',inputmode:'decimal',step:'0.5',placeholder:String(prev!=null?prev:(ex.weight||'')),value:s.w===''||s.w==null?'':s.w});
-      var ri=el('input',{type:'number',inputmode:'numeric',placeholder:String(ex.reps).split('-')[0].replace(/\D/g,''),value:s.r===''||s.r==null?'':s.r});
-      var ck=el('input',{type:'checkbox'});ck.checked=!!s.d;
-      wi.addEventListener('input',function(){s.w=wi.value;save()});
-      ri.addEventListener('input',function(){s.r=ri.value;save()});
+      var cur=(l0.ex&&l0.ex[ex.id]&&l0.ex[ex.id][i])||{w:'',r:'',d:false};
+      function setObj(){var l=ensureLog(key);var a=l.ex[ex.id]||(l.ex[ex.id]=[]);for(var j=0;j<=i;j++)if(!a[j])a[j]={w:'',r:'',d:false};l.t=now();return a[i]}
+      var wi=el('input',{type:'number',inputmode:'decimal',step:'0.5',placeholder:String(prev!=null?prev:(ex.weight||'')),value:cur.w===''||cur.w==null?'':cur.w});
+      var ri=el('input',{type:'number',inputmode:'numeric',placeholder:String(ex.reps).split('-')[0].replace(/\D/g,''),value:cur.r===''||cur.r==null?'':cur.r});
+      var ck=el('input',{type:'checkbox'});ck.checked=!!cur.d;
+      wi.addEventListener('input',function(){setObj().w=wi.value;save()});
+      ri.addEventListener('input',function(){setObj().r=ri.value;save()});
       ck.addEventListener('change',function(){
-        s.d=ck.checked;
-        if(ck.checked){ // vul leeg gewicht/reps met voorstel
-          if(s.w===''){var p=wi.placeholder;if(p){s.w=p;wi.value=p}}
-          if(s.r===''&&ri.placeholder){s.r=ri.placeholder;ri.value=ri.placeholder}
+        var s=setObj();s.d=ck.checked;
+        if(ck.checked){
+          if(s.w===''&&wi.placeholder){s.w=wi.placeholder;}
+          if(s.r===''&&ri.placeholder){s.r=ri.placeholder;}
         }
         save();render();
       });
@@ -278,58 +612,85 @@ function viewTrain(){
     app.appendChild(card);
   });
 
-  var fin=el('button',{class:l.done?'':'pri',style:'width:100%;margin:10px 0',text:l.done?'↩ Markeer als niet afgerond':'✅ Training afronden',onclick:function(){l.done=!l.done;save();tab='week';render()}});
-  app.appendChild(fin);
-  save();
+  var isDone=!!l0.done;
+  app.appendChild(el('button',{class:isDone?'':'pri',style:'width:100%;margin:10px 0',text:isDone?'↩ Markeer als niet afgerond':'✅ Training afronden',onclick:function(){var l=ensureLog(key);l.done=!l.done;l.t=now();save();tab='week';render()}}));
 }
 
 function viewPlan(){
   title.textContent='Schema';
-  app.appendChild(el('div',{class:'mut',text:'Pas trainingen, oefeningen, sets en plaatjes/filmpjes aan. Wijzigingen worden direct bewaard.'}));
+  // sync
+  var sc=el('div',{class:'card'});
+  sc.appendChild(el('h2',{text:'Synchronisatie (GitHub)'}));
+  sc.appendChild(el('div',{class:'mut',text:SY.token?('Gekoppeld aan '+SY.repo+'.'+(SY.msg?' Fout: '+SY.msg:'')):'Plak een token om je schema en gewichten te delen met Claude en al je apparaten.'}));
+  var tk=el('input',{type:'password',placeholder:'GitHub-token (github_pat_…)',value:SY.token,autocomplete:'off'});
+  var rp=el('input',{value:SY.repo,placeholder:'gebruiker/repository'});
+  sc.appendChild(el('label',{text:'Token'}));sc.appendChild(tk);
+  sc.appendChild(el('label',{text:'Repository'}));sc.appendChild(rp);
+  sc.appendChild(el('div',{class:'row',style:'margin-top:10px'},[
+    el('button',{class:'sm pri',text:'Opslaan & synchroniseren',onclick:function(){
+      SY.token=tk.value.trim();SY.repo=rp.value.trim();
+      try{localStorage.setItem(TKEY,SY.token);localStorage.setItem(RKEY,SY.repo)}catch(e){}
+      sync().then(render)}}),
+    SY.token?el('button',{class:'sm danger',text:'Ontkoppel',onclick:function(){SY.token='';try{localStorage.removeItem(TKEY)}catch(e){}SY.status='off';render()}}):null]));
+  app.appendChild(sc);
+
+  // run types
+  var rc=el('div',{class:'card'});
+  rc.appendChild(el('h2',{text:'Hardloop- en fietstrainingen'}));
+  rc.appendChild(el('div',{class:'mut',text:'Vink "zwaar" aan voor intervallen en lange duurlopen: krachttraining wijkt hiervoor uit.'}));
+  S.runTypes.forEach(function(t,ti){
+    var b=el('div',{class:'ex-edit'});
+    var ic=el('input',{value:t.icon,style:'width:60px'});ic.addEventListener('input',function(){t.icon=ic.value;planTouch()});
+    var nm=el('input',{value:t.name});nm.addEventListener('input',function(){t.name=nm.value;planTouch()});
+    var dt=el('input',{value:t.detail||'',placeholder:'Info, bv. 6 km · 5:30/km'});dt.addEventListener('input',function(){t.detail=dt.value;planTouch()});
+    var hd=el('input',{type:'checkbox'});hd.checked=!!t.hard;hd.addEventListener('change',function(){t.hard=hd.checked;planTouch()});
+    b.appendChild(el('div',{class:'row'},[ic,nm]));b.appendChild(dt);
+    b.appendChild(el('div',{class:'row sp',style:'margin-top:6px'},[el('span',{class:'row'},[hd,el('span',{class:'mut',text:'zwaar'})]),
+      el('button',{class:'sm danger',text:'Verwijder',onclick:function(){if(confirm('Type "'+t.name+'" verwijderen?')){S.runTypes.splice(ti,1);planTouch();render()}}})]));
+    rc.appendChild(b);
+  });
+  rc.appendChild(el('button',{class:'sm blue',style:'margin-top:10px',text:'+ Type',onclick:function(){S.runTypes.push({id:uid(),name:'Nieuw',detail:'',hard:false,icon:'🏃'});planTouch();render()}}));
+  app.appendChild(rc);
+
   S.workouts.forEach(function(w,wi){
     var card=el('div',{class:'card'});
-    var nm=el('input',{value:w.name});nm.addEventListener('input',function(){w.name=nm.value;save()});
+    var nm=el('input',{value:w.name});nm.addEventListener('input',function(){w.name=nm.value;planTouch()});
     var wd=el('select');DAYS_LONG.forEach(function(n,i){var o=el('option',{value:i,text:n});if(i===w.weekday)o.selected=true;wd.appendChild(o)});
-    wd.addEventListener('change',function(){w.weekday=+wd.value;save()});
+    wd.addEventListener('change',function(){w.weekday=+wd.value;planTouch()});
+    var mi=el('input',{type:'number',value:w.minutes||'',inputmode:'numeric'});mi.addEventListener('input',function(){w.minutes=+mi.value||0;planTouch()});
+    var kd=el('select');[['other','Overig'],['legs','Benen (niet vóór/op zware loop)'],['long','Lang (niet op zware looptraining-dag)']].forEach(function(p){var o=el('option',{value:p[0],text:p[1]});if((w.kind||'other')===p[0])o.selected=true;kd.appendChild(o)});
+    kd.addEventListener('change',function(){w.kind=kd.value;planTouch()});
     card.appendChild(el('label',{text:'Naam'}));card.appendChild(nm);
-    card.appendChild(el('label',{text:'Standaarddag'}));card.appendChild(wd);
+    card.appendChild(el('div',{class:'g2'},[el('div',null,[el('label',{text:'Standaarddag'}),wd]),el('div',null,[el('label',{text:'Minuten'}),mi])]));
+    card.appendChild(el('label',{text:'Soort (bepaalt hoe hij meeschuift met hardlopen)'}));card.appendChild(kd);
     w.exercises.forEach(function(ex,ei){
       var b=el('div',{class:'ex-edit'});
-      var n=el('input',{value:ex.name,placeholder:'Oefening'});n.addEventListener('input',function(){ex.name=n.value;save()});
-      var s=el('input',{type:'number',value:ex.sets,inputmode:'numeric'});s.addEventListener('input',function(){ex.sets=Math.max(1,Math.min(10,+s.value||1));save()});
-      var r=el('input',{value:ex.reps});r.addEventListener('input',function(){ex.reps=r.value;save()});
-      var g=el('input',{type:'number',value:ex.weight,inputmode:'decimal',step:'0.5'});g.addEventListener('input',function(){ex.weight=+g.value||0;save()});
-      var m=el('input',{value:ex.media,placeholder:'https://… plaatje (.jpg/.gif) of filmpje (.mp4)'});m.addEventListener('input',function(){ex.media=m.value.trim();save()});
+      var n=el('input',{value:ex.name,placeholder:'Oefening'});n.addEventListener('input',function(){ex.name=n.value;planTouch()});
+      var s=el('input',{type:'number',value:ex.sets,inputmode:'numeric'});s.addEventListener('input',function(){ex.sets=Math.max(1,Math.min(10,+s.value||1));planTouch()});
+      var r=el('input',{value:ex.reps});r.addEventListener('input',function(){ex.reps=r.value;planTouch()});
+      var g=el('input',{type:'number',value:ex.weight,inputmode:'decimal',step:'0.5'});g.addEventListener('input',function(){ex.weight=+g.value||0;planTouch()});
+      var m=el('input',{value:ex.media,placeholder:'https://… plaatje (.jpg/.gif) of filmpje (.mp4)'});m.addEventListener('input',function(){ex.media=m.value.trim();planTouch()});
       b.appendChild(n);
       b.appendChild(el('div',{class:'g'},[el('div',null,[el('label',{text:'Sets'}),s]),el('div',null,[el('label',{text:'Herhalingen'}),r]),el('div',null,[el('label',{text:'Start kg'}),g])]));
       b.appendChild(el('label',{text:'Plaatje/filmpje (link)'}));b.appendChild(m);
       b.appendChild(el('div',{class:'row sp',style:'margin-top:6px'},[
         el('span',{class:'row'},[
-          el('button',{class:'sm',text:'↑',onclick:function(){if(ei>0){var t=w.exercises;var x=t[ei];t[ei]=t[ei-1];t[ei-1]=x;save();render()}}}),
-          el('button',{class:'sm',text:'↓',onclick:function(){var t=w.exercises;if(ei<t.length-1){var x=t[ei];t[ei]=t[ei+1];t[ei+1]=x;save();render()}}})]),
-        el('button',{class:'sm danger',text:'Verwijder',onclick:function(){w.exercises.splice(ei,1);save();render()}})]));
+          el('button',{class:'sm',text:'↑',onclick:function(){if(ei>0){var t=w.exercises,x=t[ei];t[ei]=t[ei-1];t[ei-1]=x;planTouch();render()}}}),
+          el('button',{class:'sm',text:'↓',onclick:function(){var t=w.exercises;if(ei<t.length-1){var x=t[ei];t[ei]=t[ei+1];t[ei+1]=x;planTouch();render()}}})]),
+        el('button',{class:'sm danger',text:'Verwijder',onclick:function(){w.exercises.splice(ei,1);planTouch();render()}})]));
       card.appendChild(b);
     });
     card.appendChild(el('div',{class:'row sp',style:'margin-top:10px'},[
-      el('button',{class:'sm blue',text:'+ Oefening',onclick:function(){w.exercises.push({id:uid(),name:'Nieuwe oefening',sets:3,reps:'10',weight:0,media:''});save();render()}}),
-      el('button',{class:'sm danger',text:'Verwijder training',onclick:function(){if(confirm('Training "'+w.name+'" verwijderen?')){S.workouts.splice(wi,1);save();render()}}})]));
+      el('button',{class:'sm blue',text:'+ Oefening',onclick:function(){w.exercises.push({id:uid(),name:'Nieuwe oefening',sets:3,reps:'10',weight:0,media:''});planTouch();render()}}),
+      el('button',{class:'sm danger',text:'Verwijder training',onclick:function(){if(confirm('Training "'+w.name+'" verwijderen?')){S.workouts.splice(wi,1);planTouch();render()}}})]));
     app.appendChild(card);
   });
-  app.appendChild(el('button',{class:'pri',style:'width:100%;margin:6px 0',text:'+ Nieuwe training',onclick:function(){S.workouts.push({id:uid(),name:'Nieuwe training',weekday:0,exercises:[]});save();render()}}));
-  // backup
-  var bk=el('div',{class:'card'});
-  bk.appendChild(el('h2',{text:'Back-up'}));
-  var ta=el('textarea',{style:'width:100%;height:70px;background:#0f172a;color:inherit;border:1px solid #334155;border-radius:8px;padding:8px',placeholder:'Plak hier een eerdere back-up om te herstellen'});
-  bk.appendChild(el('div',{class:'row'},[
-    el('button',{class:'sm',text:'Kopieer back-up',onclick:function(){var t=JSON.stringify(S);try{navigator.clipboard.writeText(t).then(function(){alert('Gekopieerd')},function(){ta.value=t;ta.select()})}catch(e){ta.value=t;ta.select()}}}),
-    el('button',{class:'sm',text:'Herstel',onclick:function(){try{var o=JSON.parse(ta.value);if(!o.workouts)throw 0;S=o;save();render()}catch(e){alert('Ongeldige back-up')}}})]));
-  bk.appendChild(ta);
-  app.appendChild(bk);
+  app.appendChild(el('button',{class:'pri',style:'width:100%;margin:6px 0',text:'+ Nieuwe krachttraining',onclick:function(){S.workouts.push({id:uid(),name:'Nieuwe training',weekday:0,minutes:50,kind:'other',exercises:[]});planTouch();render()}}));
 }
 
 document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){tab=b.getAttribute('data-t');render();window.scrollTo(0,0)})});
 
-// ---------- icon (home screen) ----------
+// ---------- icon ----------
 try{
   var c=document.createElement('canvas');c.width=c.height=180;var x=c.getContext('2d');
   x.fillStyle='#0f172a';x.fillRect(0,0,180,180);
@@ -337,6 +698,7 @@ try{
   document.getElementById('touchicon').href=c.toDataURL('image/png');
 }catch(e){}
 render();
+sync();
 })();
 </script>
 </body>
