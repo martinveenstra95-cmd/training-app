@@ -622,9 +622,12 @@ function viewPlan(){
   var sc=el('div',{class:'card'});
   sc.appendChild(el('h2',{text:'Synchronisatie (GitHub)'}));
   sc.appendChild(el('div',{class:'mut',text:SY.token?('Gekoppeld aan '+SY.repo+'.'+(SY.msg?' Fout: '+SY.msg:'')):'Plak een token om je schema en gewichten te delen met Claude en al je apparaten.'}));
-  var tk=el('input',{type:'password',placeholder:'GitHub-token (github_pat_…)',value:SY.token,autocomplete:'off'});
+  var tk=el('input',{type:'text',placeholder:'GitHub-token (github_pat_…)',value:SY.token,autocomplete:'off',autocapitalize:'none',autocorrect:'off',spellcheck:'false',style:'-webkit-text-security:disc'});
   var rp=el('input',{value:SY.repo,placeholder:'gebruiker/repository'});
   sc.appendChild(el('label',{text:'Token'}));sc.appendChild(tk);
+  sc.appendChild(el('button',{class:'sm',style:'margin-top:6px',text:'📋 Plak vanaf klembord',onclick:function(){
+    if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(t){tk.value=(t||'').trim()},function(){alert('Plakken niet toegestaan. Houd je vinger op het veld en kies Plak.')})}
+    else alert('Houd je vinger op het veld en kies Plak.')}}));
   sc.appendChild(el('label',{text:'Repository'}));sc.appendChild(rp);
   sc.appendChild(el('div',{class:'row',style:'margin-top:10px'},[
     el('button',{class:'sm pri',text:'Opslaan & synchroniseren',onclick:function(){
