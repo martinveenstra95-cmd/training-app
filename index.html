@@ -83,6 +83,10 @@ nav svg{width:24px;height:24px}
 .exstats b{display:block;font-size:16px}.exstats span{font-size:12px;color:var(--mut)}
 .media{margin-top:10px}
 .media img,.media video{max-width:100%;border-radius:14px;display:block}
+.imgpair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.imgpair figure{margin:0}
+.imgpair img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#0f121a}
+.imgpair figcaption{text-align:center;color:var(--mut);font-size:12px;margin-top:3px}
 .prog{height:8px;background:#2a2f3e;border-radius:4px;overflow:hidden;margin:10px 0 0}
 .prog div{height:100%;background:linear-gradient(90deg,#34d399,#6ee7b7)}
 .sticky{position:sticky;top:6px;z-index:5;background:rgba(23,26,35,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -127,205 +131,419 @@ var SEED = {
  "workouts": [
   {
    "id": "kracht-push",
-   "name": "Kracht Push (50 min)",
+   "name": "Home B – Bovenlichaam (50 min)",
    "weekday": 0,
    "minutes": 50,
    "kind": "other",
    "exercises": [
     {
-     "id": "push-1",
-     "name": "Bankdrukken",
-     "sets": 3,
-     "reps": "8-10",
-     "weight": 40,
-     "media": ""
-    },
-    {
-     "id": "push-2",
-     "name": "Schouderpers",
-     "sets": 3,
-     "reps": "8-10",
-     "weight": 20,
-     "media": ""
-    },
-    {
-     "id": "push-3",
-     "name": "Schuine dumbbellpers",
-     "sets": 3,
-     "reps": "10",
-     "weight": 16,
-     "media": ""
-    },
-    {
-     "id": "push-4",
-     "name": "Triceps dips",
-     "sets": 3,
-     "reps": "10-12",
+     "id": "homeB-1",
+     "name": "Warming-up",
+     "sets": 1,
+     "reps": "5 min",
      "weight": 0,
      "media": ""
     },
     {
-     "id": "push-5",
-     "name": "Zijwaartse raises",
+     "id": "homeB-2",
+     "name": "Dumbbell bench press",
+     "sets": 4,
+     "reps": "8-12",
+     "weight": 0,
+     "media": "",
+     "img": "Dumbbell_Bench_Press"
+    },
+    {
+     "id": "homeB-3",
+     "name": "Eenarmige kabel row (handvat)",
+     "sets": 3,
+     "reps": "10-12 per arm",
+     "weight": 0,
+     "media": "",
+     "img": "Seated_Cable_Rows"
+    },
+    {
+     "id": "homeB-4",
+     "name": "Pull-ups / band-assisted",
+     "sets": 3,
+     "reps": "6-10",
+     "weight": 0,
+     "media": "",
+     "img": "Band_Assisted_Pull-Up"
+    },
+    {
+     "id": "homeB-5",
+     "name": "Dumbbell shoulder press",
+     "sets": 3,
+     "reps": "8-12",
+     "weight": 0,
+     "media": "",
+     "img": "Dumbbell_Shoulder_Press"
+    },
+    {
+     "id": "homeB-6",
+     "name": "Dumbbell lateral raise",
      "sets": 3,
      "reps": "12-15",
-     "weight": 6,
-     "media": ""
+     "weight": 0,
+     "media": "",
+     "img": "Side_Lateral_Raise"
+    },
+    {
+     "id": "homeB-7",
+     "name": "Face pull (kabel, touw)",
+     "sets": 3,
+     "reps": "12-15",
+     "weight": 0,
+     "media": "",
+     "img": "Face_Pull"
+    },
+    {
+     "id": "homeB-8",
+     "name": "Kabel curl (rotation curl bar)",
+     "sets": 2,
+     "reps": "10-15",
+     "weight": 0,
+     "media": "",
+     "img": "Standing_Biceps_Cable_Curl"
+    },
+    {
+     "id": "homeB-9",
+     "name": "Overhead triceps extension",
+     "sets": 2,
+     "reps": "10-15",
+     "weight": 0,
+     "media": "",
+     "img": "Standing_Dumbbell_Triceps_Extension"
+    },
+    {
+     "id": "homeB-10",
+     "name": "Hanging knee raise",
+     "sets": 2,
+     "reps": "12-15",
+     "weight": 0,
+     "media": "",
+     "img": "Hanging_Leg_Raise"
+    },
+    {
+     "id": "homeB-11",
+     "name": "Kabel crunch (touw)",
+     "sets": 2,
+     "reps": "12-15",
+     "weight": 0,
+     "media": "",
+     "img": "Cable_Crunch"
     }
    ]
   },
   {
    "id": "kracht-kort",
-   "name": "Kracht Kort (30 min)",
+   "name": "Kort – Core en schouders (30 min)",
    "weekday": 2,
    "minutes": 30,
    "kind": "other",
    "exercises": [
     {
      "id": "kort-1",
-     "name": "Goblet squat",
-     "sets": 3,
-     "reps": "10",
-     "weight": 16,
+     "name": "Warming-up",
+     "sets": 1,
+     "reps": "3 min",
+     "weight": 0,
      "media": ""
     },
     {
      "id": "kort-2",
-     "name": "Push-ups",
+     "name": "Push-ups (of ringen)",
      "sets": 3,
      "reps": "max",
      "weight": 0,
-     "media": ""
+     "media": "",
+     "img": "Pushups"
     },
     {
      "id": "kort-3",
-     "name": "Roeien met dumbbell",
-     "sets": 3,
-     "reps": "10",
-     "weight": 16,
-     "media": ""
+     "name": "Eenarmige kabel row (handvat)",
+     "sets": 2,
+     "reps": "10-12 per arm",
+     "weight": 0,
+     "media": "",
+     "img": "Seated_Cable_Rows"
     },
     {
      "id": "kort-4",
-     "name": "Plank",
+     "name": "Enkelbeens Roemeense deadlift (licht)",
+     "sets": 2,
+     "reps": "8-10 per been",
+     "weight": 0,
+     "media": "",
+     "img": "Kettlebell_One-Legged_Deadlift"
+    },
+    {
+     "id": "kort-5",
+     "name": "Pallof press (kabel)",
      "sets": 3,
-     "reps": "40 sec",
+     "reps": "10 per kant",
+     "weight": 0,
+     "media": "",
+     "img": "Pallof_Press"
+    },
+    {
+     "id": "kort-8",
+     "name": "Banded zijwaartse stappen (heup)",
+     "sets": 2,
+     "reps": "12 per kant",
+     "weight": 0,
+     "media": "",
+     "img": "Monster_Walk"
+    },
+    {
+     "id": "kort-9",
+     "name": "Zijliggende heupabductie",
+     "sets": 2,
+     "reps": "12-15 per kant",
+     "weight": 0,
+     "media": "",
+     "img": "Side_Leg_Raises"
+    },
+    {
+     "id": "kort-6",
+     "name": "Side plank",
+     "sets": 2,
+     "reps": "30-45 sec per kant",
      "weight": 0,
      "media": ""
+    },
+    {
+     "id": "kort-7",
+     "name": "Dead bug",
+     "sets": 2,
+     "reps": "10-12",
+     "weight": 0,
+     "media": "",
+     "img": "Dead_Bug"
     }
    ]
   },
   {
    "id": "kracht-benen",
-   "name": "Kracht Benen (50 min)",
+   "name": "Home A – Onderlichaam (50 min)",
    "weekday": 3,
    "minutes": 50,
    "kind": "legs",
    "exercises": [
     {
-     "id": "benen-1",
-     "name": "Squat",
-     "sets": 3,
-     "reps": "6-8",
-     "weight": 60,
-     "media": ""
-    },
-    {
-     "id": "benen-2",
-     "name": "Roemeense deadlift",
-     "sets": 3,
-     "reps": "8-10",
-     "weight": 60,
-     "media": ""
-    },
-    {
-     "id": "benen-3",
-     "name": "Lunges",
-     "sets": 3,
-     "reps": "10 per been",
-     "weight": 10,
-     "media": ""
-    },
-    {
-     "id": "benen-4",
-     "name": "Kuitheffen",
-     "sets": 3,
-     "reps": "12-15",
-     "weight": 30,
-     "media": ""
-    },
-    {
-     "id": "benen-5",
-     "name": "Plank",
-     "sets": 3,
-     "reps": "45 sec",
+     "id": "homeA-1",
+     "name": "Warming-up",
+     "sets": 1,
+     "reps": "5 min",
      "weight": 0,
      "media": ""
+    },
+    {
+     "id": "homeA-2",
+     "name": "Squat (halter, in rek)",
+     "sets": 4,
+     "reps": "6-8",
+     "weight": 0,
+     "media": "",
+     "img": "Barbell_Squat"
+    },
+    {
+     "id": "homeA-3",
+     "name": "Roemeense deadlift (halter)",
+     "sets": 3,
+     "reps": "8-10",
+     "weight": 0,
+     "media": "",
+     "img": "Romanian_Deadlift"
+    },
+    {
+     "id": "homeA-4",
+     "name": "Bulgarian split squat (dumbbells)",
+     "sets": 3,
+     "reps": "8-10 per been",
+     "weight": 0,
+     "media": "",
+     "img": "Split_Squat_with_Dumbbells"
+    },
+    {
+     "id": "homeA-5",
+     "name": "Hip thrust (halter, bankje)",
+     "sets": 3,
+     "reps": "8-12",
+     "weight": 0,
+     "media": "",
+     "img": "Barbell_Hip_Thrust"
+    },
+    {
+     "id": "homeA-6",
+     "name": "Leg curl",
+     "sets": 3,
+     "reps": "10-12",
+     "weight": 0,
+     "media": "",
+     "img": "Lying_Leg_Curls"
+    },
+    {
+     "id": "homeA-7",
+     "name": "Leg extension",
+     "sets": 3,
+     "reps": "12-15",
+     "weight": 0,
+     "media": "",
+     "img": "Leg_Extensions"
+    },
+    {
+     "id": "homeA-8",
+     "name": "Kuitheffen 1 been, rustig tempo",
+     "sets": 2,
+     "reps": "12-15",
+     "weight": 0,
+     "media": "",
+     "img": "Calf_Raise_On_A_Dumbbell"
+    },
+    {
+     "id": "homeA-9",
+     "name": "Ab wheel",
+     "sets": 3,
+     "reps": "8-10",
+     "weight": 0,
+     "media": "",
+     "img": "Ab_Roller"
+    },
+    {
+     "id": "homeA-10",
+     "name": "Plank",
+     "sets": 2,
+     "reps": "45-60 sec",
+     "weight": 0,
+     "media": "",
+     "img": "Plank"
     }
    ]
   },
   {
    "id": "kracht-lang",
-   "name": "Kracht Pull lang (70 min)",
-   "weekday": 5,
+   "name": "Lang – Full body (70 min)",
+   "weekday": 4,
    "minutes": 70,
    "kind": "long",
    "exercises": [
     {
      "id": "lang-1",
-     "name": "Optrekken",
-     "sets": 4,
-     "reps": "6-8",
+     "name": "Warming-up",
+     "sets": 1,
+     "reps": "5 min",
      "weight": 0,
      "media": ""
     },
     {
      "id": "lang-2",
-     "name": "Roeien met halter",
+     "name": "Incline dumbbell press",
      "sets": 4,
-     "reps": "8-10",
-     "weight": 40,
-     "media": ""
+     "reps": "8-12",
+     "weight": 0,
+     "media": "",
+     "img": "Incline_Dumbbell_Press"
     },
     {
      "id": "lang-3",
-     "name": "Lat pulldown",
-     "sets": 3,
-     "reps": "10",
-     "weight": 45,
-     "media": ""
+     "name": "Kabel row (handvat)",
+     "sets": 4,
+     "reps": "10-12",
+     "weight": 0,
+     "media": "",
+     "img": "Seated_Cable_Rows"
     },
     {
      "id": "lang-4",
-     "name": "Face pulls",
+     "name": "Dips (dip bar)",
      "sets": 3,
-     "reps": "12-15",
-     "weight": 15,
-     "media": ""
+     "reps": "8-12",
+     "weight": 0,
+     "media": "",
+     "img": "Parallel_Bar_Dip"
     },
     {
      "id": "lang-5",
-     "name": "Biceps curls",
+     "name": "Pull-ups of ring rows",
+     "sets": 3,
+     "reps": "6-10",
+     "weight": 0,
+     "media": "",
+     "img": "Band_Assisted_Pull-Up"
+    },
+    {
+     "id": "lang-10",
+     "name": "Lat pulldown (dual cable bar)",
      "sets": 3,
      "reps": "10-12",
-     "weight": 10,
-     "media": ""
+     "weight": 0,
+     "media": "",
+     "img": "Wide-Grip_Lat_Pulldown"
     },
     {
      "id": "lang-6",
-     "name": "Hammer curls",
+     "name": "Dumbbell shoulder press",
      "sets": 3,
-     "reps": "10-12",
-     "weight": 10,
-     "media": ""
+     "reps": "8-12",
+     "weight": 0,
+     "media": "",
+     "img": "Dumbbell_Shoulder_Press"
     },
     {
      "id": "lang-7",
-     "name": "Dead bug",
-     "sets": 3,
-     "reps": "10",
+     "name": "Hip thrust (halter, bankje)",
+     "sets": 2,
+     "reps": "10-12",
      "weight": 0,
-     "media": ""
+     "media": "",
+     "img": "Barbell_Hip_Thrust"
+    },
+    {
+     "id": "lang-8",
+     "name": "Leg curl",
+     "sets": 2,
+     "reps": "12-15",
+     "weight": 0,
+     "media": "",
+     "img": "Lying_Leg_Curls"
+    },
+    {
+     "id": "lang-9",
+     "name": "Dumbbell lateral raise",
+     "sets": 3,
+     "reps": "12-15",
+     "weight": 0,
+     "media": "",
+     "img": "Side_Lateral_Raise"
+    },
+    {
+     "id": "lang-11",
+     "name": "Kabel curl (rotation curl bar)",
+     "sets": 3,
+     "reps": "10-12",
+     "weight": 0,
+     "media": "",
+     "img": "Standing_Biceps_Cable_Curl"
+    },
+    {
+     "id": "lang-12",
+     "name": "Triceps pushdown (touw)",
+     "sets": 3,
+     "reps": "10-12",
+     "weight": 0,
+     "media": "",
+     "img": "Triceps_Pushdown_-_Rope_Attachment"
+    },
+    {
+     "id": "lang-13",
+     "name": "Kabel crunch (touw)",
+     "sets": 3,
+     "reps": "12-15",
+     "weight": 0,
+     "media": "",
+     "img": "Cable_Crunch"
     }
    ]
   }
@@ -753,8 +971,15 @@ function viewTrain(){
     if(url){
       if(/\.(mp4|webm|mov)(\?|$)/i.test(url))mediaWrap.appendChild(el('video',{src:url,controls:'',playsinline:'',loop:'',muted:''}));
       else mediaWrap.appendChild(el('img',{src:url,alt:ex.name,loading:'lazy'}));
+    }else if(ex.img&&/^[\w\-.]+$/.test(ex.img)){
+      var pair=el('div',{class:'imgpair'});
+      ['0','1'].forEach(function(n,ix){pair.appendChild(el('figure',null,[el('img',{src:'img/'+ex.img+'/'+n+'.jpg',alt:ex.name+(ix?' eindstand':' beginstand'),loading:'lazy'}),el('figcaption',{text:ix?'Eind':'Begin'})]))});
+      mediaWrap.appendChild(pair);
+    }else if(/^warming/i.test(ex.name)){
+      mediaWrap.appendChild(el('div',{class:'mut',text:'Rustig inlopen: mobiliteit voor schouders en heupen, en een lichte opwarmset van de eerste oefening.'}));
+    }else{
+      mediaWrap.appendChild(el('div',null,[el('a',{href:ytSearch(ex.name),target:'_blank',rel:'noopener',text:'▶ Zoek filmpje op YouTube'})]));
     }
-    mediaWrap.appendChild(el('div',null,[el('a',{href:ytSearch(ex.name),target:'_blank',rel:'noopener',text:'▶ Zoek filmpje op YouTube'})]));
     card.appendChild(el('div',{class:'row sp'},[el('h2',{text:(exAll?'✅ ':'')+ex.name}),
       el('div',{class:'row'},[el('span',{class:'mut',text:ex.sets+' × '+ex.reps}),el('button',{class:'ic sm',text:'?',onclick:function(){mediaWrap.classList.toggle('hidden')}})])]));
     var prev=lastWeight(ex.id,active.date);
