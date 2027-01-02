@@ -77,6 +77,22 @@ nav svg{width:24px;height:24px}
 .setc{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:var(--card2);border:2px solid #3a4152;color:var(--mut);font-weight:700}
 .setc.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .fld{position:relative}
+#rt{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:696px;margin:0 auto;background:rgba(23,26,35,.97);border:1px solid rgba(var(--accrgb),.6);border-radius:20px;padding:8px 10px;display:none;align-items:center;gap:8px;z-index:25;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#rt.on{display:flex}
+#rt.end{background:var(--acc);color:var(--onacc)}
+#rt .rl{flex:1;min-width:0;font-size:12px;color:var(--mut)}
+#rt.end .rl{color:var(--onacc)}
+#rt .rt{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+#rt button{min-height:38px;padding:0 10px;font-size:13px}
+.pyr{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.pyr .pr{display:flex;align-items:center;gap:8px}
+.pyr .pr .fld{width:78px;flex:none}
+.pyr .pr .fld input{font-size:16px;padding:9px 24px 9px 4px}
+.pyr .chips{display:flex;gap:4px;flex:1;justify-content:flex-end;min-width:0}
+.pyr .setc{width:33px;height:33px;font-size:14px;flex:none}
+.pyr .rl2{font-size:11px;color:var(--mut);width:40px;flex:none;line-height:1.1}
+.rcfg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rcfg button{min-height:34px;padding:0 12px}
 .fld input{text-align:center;font-size:19px;font-weight:600;padding:11px 34px 11px 8px;background:var(--card2);border-color:transparent}
 .fld span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:12px;pointer-events:none}
 .exstats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding-top:10px;border-top:1px solid var(--line);text-align:center}
@@ -136,7 +152,7 @@ body.her{--bg:#120d17;--card:#1c1523;--card2:#2a2035;--line:#3b2c49;--mut:#a897b
 'use strict';
 var SEED = {
  "v": 2,
- "_readme": "Data voor de trainingsapp. Wijzigt Claude iets aan workouts/runTypes: zet plan_t op Date.now() (ms). Nieuwe of gewijzigde run/move/log: zet t op Date.now() (ms), anders wint de telefoon. Verwijderen van een run = del:true + nieuwe t. moves[ 'weekstartMaandag|workoutId' ] = {d:'YYYY-MM-DD' of null, t}. runs[] = {id,type(runType id),date,done,t}. Kracht schuift mee met hardlopen, nooit andersom. Instelling settings.n = 3 of 4 krachttrainingen per week (met t). Bij n=3 vervalt elke workout met only4:true en krijgen oefeningen met mode:'3' een plek; mode:'4' alleen bij 4.",
+ "_readme": "Data voor de trainingsapp. Wijzigt Claude iets aan workouts/runTypes: zet plan_t op Date.now() (ms). Nieuwe of gewijzigde run/move/log: zet t op Date.now() (ms), anders wint de telefoon. Verwijderen van een run = del:true + nieuwe t. moves[ 'weekstartMaandag|workoutId' ] = {d:'YYYY-MM-DD' of null, t}. runs[] = {id,type(runType id),date,done,t}. Kracht schuift mee met hardlopen, nooit andersom. Instelling settings.n = 3 of 4 krachttrainingen per week (met t). Bij n=3 vervalt elke workout met only4:true en krijgen oefeningen met mode:'3' een plek; mode:'4' alleen bij 4. Oefening met pyr=[3,4,5,6,7]: per ronde die reps met restIn s rust ertussen, daarna restRound s; rounds = aantal rondes; sets = rounds*len(pyr).",
  "plan_t": 1,
  "workouts": [
   {
@@ -660,65 +676,142 @@ var SEED = {
       {
        "id": "my-2",
        "name": "Kabel chest press (staand)",
-       "sets": 3,
-       "reps": "10-12",
+       "sets": 10,
+       "reps": "3-7",
        "weight": 0,
        "media": "",
-       "img": "Standing_Cable_Chest_Press"
+       "img": "Standing_Cable_Chest_Press",
+       "pyr": [
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "rounds": 2,
+       "restIn": 15,
+       "restRound": 150,
+       "restEnd": 60
       },
       {
        "id": "my-3",
        "name": "Lat pulldown (dual cable bar)",
-       "sets": 3,
-       "reps": "10-12",
+       "sets": 10,
+       "reps": "3-7",
        "weight": 0,
        "media": "",
-       "img": "Wide-Grip_Lat_Pulldown"
+       "img": "Wide-Grip_Lat_Pulldown",
+       "pyr": [
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "rounds": 2,
+       "restIn": 15,
+       "restRound": 150,
+       "restEnd": 60
       },
       {
        "id": "my-4",
        "name": "Schouderpers (halter, staand)",
-       "sets": 3,
-       "reps": "8-10",
+       "sets": 10,
+       "reps": "3-7",
        "weight": 0,
        "media": "",
-       "img": "Barbell_Shoulder_Press"
+       "img": "Barbell_Shoulder_Press",
+       "pyr": [
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "rounds": 2,
+       "restIn": 15,
+       "restRound": 150,
+       "restEnd": 60
       },
       {
        "id": "my-5",
        "name": "Ring row",
-       "sets": 3,
-       "reps": "8-12",
+       "sets": 10,
+       "reps": "3-7",
        "weight": 0,
        "media": "",
-       "img": "Inverted_Row"
+       "img": "Inverted_Row",
+       "pyr": [
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "rounds": 2,
+       "restIn": 15,
+       "restRound": 150,
+       "restEnd": 60
       },
       {
        "id": "my-6",
        "name": "Roemeense deadlift (halter)",
-       "sets": 3,
-       "reps": "10-12",
+       "sets": 10,
+       "reps": "3-7",
        "weight": 0,
        "media": "",
-       "img": "Romanian_Deadlift"
+       "img": "Romanian_Deadlift",
+       "pyr": [
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "rounds": 2,
+       "restIn": 15,
+       "restRound": 150,
+       "restEnd": 60
       },
       {
        "id": "my-7",
        "name": "Zijliggende heupabductie",
-       "sets": 2,
-       "reps": "12-15 per kant",
+       "sets": 10,
+       "reps": "3-7",
        "weight": 0,
        "media": "",
-       "img": "Side_Leg_Raises"
+       "img": "Side_Leg_Raises",
+       "pyr": [
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "rounds": 2,
+       "restIn": 15,
+       "restRound": 150,
+       "restEnd": 60
       },
       {
        "id": "my-8",
        "name": "Dead bug",
-       "sets": 2,
-       "reps": "10 per kant",
+       "sets": 10,
+       "reps": "3-7",
        "weight": 0,
        "media": "",
-       "img": "Dead_Bug"
+       "img": "Dead_Bug",
+       "pyr": [
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "rounds": 2,
+       "restIn": 15,
+       "restRound": 150,
+       "restEnd": 60
       }
      ]
     }
@@ -906,7 +999,7 @@ function suggest(ex,beforeISO){
   });
   if(!found)return null;
   var w=0;found.forEach(function(x){if(num(x.w)>w)w=num(x.w)});
-  var top=repTop(ex.reps),hit=top&&found.length>=ex.sets&&found.every(function(x){return num(x.r)>=top});
+  var top=repTop(ex.reps),hit=ex.pyr?(found.length>=ex.sets):(top&&found.length>=ex.sets&&found.every(function(x){return num(x.r)>=top}));
   var next=hit?Math.round((w+stepFor(ex))*100)/100:w;
   return {prev:w,next:next,up:!!hit,date:bd};
 }
@@ -929,6 +1022,35 @@ function strengthToggle(){
     el('div',{class:'mut',style:'margin-top:6px',text:n===3?'De korte training van woensdag is verwerkt in Home A en B. Vrijdag blijft staan.':'Vier trainingen: Home A, Home B, Kort en de lange op vrijdag.'})]);
 }
 function ensureLog(key){if(!P().logs[key])P().logs[key]={done:false,ex:{},t:0};return P().logs[key]}
+
+// ---------- rusttimer ----------
+var RC=(function(){var d={rest:90,circuit:false,circ:30};try{var x=JSON.parse(localStorage.getItem('trainingsapp.rest')||'null');if(x)for(var k in d)if(x[k]!=null)d[k]=x[k]}catch(e){}return d})();
+function saveRC(){try{localStorage.setItem('trainingsapp.rest',JSON.stringify(RC))}catch(e){}}
+function restSecs(){return RC.circuit?RC.circ:RC.rest}
+var RT={end:0,lab:'',iv:null};
+var rtEl=document.createElement('div');rtEl.id='rt';
+var rtLab=document.createElement('div');rtLab.className='rl';
+var rtTime=document.createElement('div');rtTime.className='rt';
+function rtBtn(t,f){var b=document.createElement('button');b.textContent=t;b.addEventListener('click',f);return b}
+rtEl.appendChild(rtTime);rtEl.appendChild(rtLab);
+rtEl.appendChild(rtBtn('−15',function(){RT.end-=15000;rtTick()}));
+rtEl.appendChild(rtBtn('+15',function(){RT.end+=15000;rtTick()}));
+rtEl.appendChild(rtBtn('✕',function(){rtStop()}));
+document.body.appendChild(rtEl);
+function beep(){try{if(navigator.vibrate)navigator.vibrate([200,100,200]);var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var a=new C(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.25;o.start();o.stop(a.currentTime+.35)}catch(e){}}
+function fmtT(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function rtTick(){
+  var left=(RT.end-Date.now())/1000;
+  if(left<=0){if(RT.iv){clearInterval(RT.iv);RT.iv=null}rtTime.textContent='GO!';rtLab.textContent='Rust voorbij';rtEl.classList.add('end');beep();setTimeout(function(){if(Date.now()>=RT.end)rtStop()},4000);return}
+  rtEl.classList.remove('end');rtTime.textContent=fmtT(left);rtLab.textContent=RT.lab;
+}
+function rtStop(){if(RT.iv){clearInterval(RT.iv);RT.iv=null}rtEl.classList.remove('on');rtEl.classList.remove('end')}
+function startRest(secs,lab){
+  if(!secs||secs<=0){return}
+  RT.end=Date.now()+secs*1000;RT.lab=lab||'Rust';
+  rtEl.classList.add('on');if(RT.iv)clearInterval(RT.iv);RT.iv=setInterval(rtTick,250);rtTick();
+}
+document.addEventListener('visibilitychange',function(){if(RT.iv)rtTick()});
 
 // ---------- views ----------
 var app=document.getElementById('app'),hdr=document.getElementById('hdr'),title=document.getElementById('title');
@@ -1152,6 +1274,18 @@ function viewTrain(){
   var dt=el('input',{type:'date',value:active.date});
   dt.addEventListener('change',function(){if(dt.value){active={date:dt.value,wid:active.wid};render()}});
   app.appendChild(el('div',{class:'card'},[el('div',{class:'row'},[sel,dt])]));
+  (function(){
+    var anyPyr=exercisesOf(w).some(function(x){return x.pyr});
+    var lab=el('span',{class:'mut',text:RC.circuit?'Circuit-rust':'Rust'}),val=el('b',{text:RC.rest?(restSecs()+' s'):'uit'});
+    function upd(){if(RC.circuit)RC.circ=Math.max(0,Math.min(600,RC.circ+this.d));else RC.rest=Math.max(0,Math.min(600,RC.rest+this.d));saveRC();render()}
+    var mi=el('button',{class:'sm',text:'−'}),pl=el('button',{class:'sm',text:'+'});mi.d=-15;pl.d=15;
+    mi.addEventListener('click',upd);pl.addEventListener('click',upd);
+    val.textContent=restSecs()>0?(restSecs()+' s'):'uit';
+    var cb=el('button',{class:'sm'+(RC.circuit?' blue':''),text:'Circuit',onclick:function(){RC.circuit=!RC.circuit;saveRC();render()}});
+    var cfg=el('div',{class:'rcfg'},[lab,mi,val,pl,cb]);
+    if(anyPyr)cfg.appendChild(el('span',{class:'mut',text:'(pyramides gebruiken eigen rusttijden)'}));
+    app.appendChild(el('div',{class:'card'},[cfg]));
+  })();
 
   var total=0,ticked=0;
   exercisesOf(w).forEach(function(ex){var sets=(l0.ex&&l0.ex[ex.id])||[];
@@ -1182,14 +1316,40 @@ function viewTrain(){
       mediaWrap.appendChild(el('div',null,[el('a',{href:ytSearch(ex.name),target:'_blank',rel:'noopener',text:'▶ Zoek filmpje op YouTube'})]));
     }
     card.appendChild(el('div',{class:'row sp'},[el('h2',{text:(exAll?'✅ ':'')+ex.name}),
-      el('div',{class:'row'},[el('span',{class:'mut',text:ex.sets+' × '+ex.reps}),el('button',{class:'ic sm',text:'?',onclick:function(){mediaWrap.classList.toggle('hidden')}})])]));
+      el('div',{class:'row'},[el('span',{class:'mut',text:ex.pyr?((ex.rounds||2)+' × '+ex.pyr.join('-')):(ex.sets+' × '+ex.reps)}),el('button',{class:'ic sm',text:'?',onclick:function(){mediaWrap.classList.toggle('hidden')}})])]));
     var sug=suggest(ex,active.date),prev=sug?sug.next:null;
     var bodyw=!ex.weight&&(/pull-up|push-up|ring|plank|dead bug|hanging|abductie|stappen|ab wheel|warming|inverted/i.test(ex.name)||!/dumbbell|halter|kabel|leg |hip|squat|deadlift|press|row|curl|pulldown|extension|dips/i.test(ex.name));
     var hint=sug?(sug.up?('Vorige keer '+sug.prev+' kg, alles gehaald → probeer '+sug.next+' kg'):('Vorige keer: '+sug.prev+' kg')):(ex.weight?'Startgewicht: '+ex.weight+' kg':'');
-    if(!sug&&!ex.weight&&!bodyw&&!/^warming/i.test(ex.name))hint='Benchmark: kies een gewicht waarmee je de laatste herhaling net haalt.';
+    if(!sug&&!ex.weight&&!bodyw&&!/^warming/i.test(ex.name))hint=ex.pyr?'Benchmark: kies een gewicht waarmee je de 7e herhaling net haalt.':'Benchmark: kies een gewicht waarmee je de laatste herhaling net haalt.';
     if(hint)card.appendChild(el('div',{class:sug&&sug.up?'note':'mut',style:'margin-top:2px',text:hint}));
     card.appendChild(mediaWrap);
-    for(var i=0;i<ex.sets;i++){(function(i){
+    if(ex.pyr&&ex.pyr.length){
+      var pn=ex.pyr.length,pr=ex.rounds||2,pbox=el('div',{class:'pyr'});
+      for(var rr=0;rr<pr;rr++){(function(rr){
+        var w0=exSets[rr*pn]&&exSets[rr*pn].w!==''&&exSets[rr*pn].w!=null?exSets[rr*pn].w:'';
+        var ph=(rr>0&&exSets[(rr-1)*pn]&&exSets[(rr-1)*pn].w)?exSets[(rr-1)*pn].w:(prev!=null?prev:(ex.weight||''));
+        var wi=el('input',{type:'number',inputmode:'decimal',step:'0.5',placeholder:String(ph),value:w0});
+        wi.addEventListener('input',function(){var l=ensureLog(key);var a=l.ex[ex.id]||(l.ex[ex.id]=[]);for(var j=0;j<(rr+1)*pn;j++)if(!a[j])a[j]={w:'',r:'',d:false};for(var k=0;k<pn;k++)a[rr*pn+k].w=wi.value;l.t=now();save()});
+        var chips=el('div',{class:'chips'});
+        ex.pyr.forEach(function(reps,k){
+          var idx=rr*pn+k,cur=exSets[idx]||{d:false};
+          chips.appendChild(el('button',{class:'setc'+(cur.d?' on':''),text:String(reps),onclick:function(){
+            var l=ensureLog(key);var a=l.ex[ex.id]||(l.ex[ex.id]=[]);for(var j=0;j<=idx;j++)if(!a[j])a[j]={w:'',r:'',d:false};
+            var s=a[idx];s.d=!s.d;l.t=now();
+            if(s.d){
+              s.r=String(reps);if(wi.value!=='')s.w=wi.value;else if(wi.placeholder)s.w=wi.placeholder;
+              save();render();
+              if(k<pn-1)startRest(ex.restIn||15,'Rust · volgende: '+ex.pyr[k+1]+' reps');
+              else if(rr<pr-1)startRest(ex.restRound||150,'Ronde-rust · daarna ronde '+(rr+2));
+              else startRest(ex.restEnd||60,'Klaar! Rust, daarna volgende oefening');
+            }else{save();render()}
+          }}));
+        });
+        pbox.appendChild(el('div',{class:'pr'},[el('span',{class:'rl2',text:'Ronde\n'+(rr+1)}),el('div',{class:'fld'},[wi,el('span',{text:'kg'})]),chips]));
+      })(rr)}
+      card.appendChild(pbox);
+    }
+    for(var i=0;!ex.pyr&&i<ex.sets;i++){(function(i){
       var cur=(l0.ex&&l0.ex[ex.id]&&l0.ex[ex.id][i])||{w:'',r:'',d:false};
       function setObj(){var l=ensureLog(key);var a=l.ex[ex.id]||(l.ex[ex.id]=[]);for(var j=0;j<=i;j++)if(!a[j])a[j]={w:'',r:'',d:false};l.t=now();return a[i]}
       var pw=(i>0&&exSets[i-1]&&exSets[i-1].w!==''&&exSets[i-1].w!=null)?exSets[i-1].w:(prev!=null?prev:(ex.weight||''));
@@ -1204,6 +1364,7 @@ function viewTrain(){
           if(s.r===''&&ri.placeholder)s.r=ri.placeholder;
         }
         save();render();
+        if(s.d&&!/^warming/i.test(ex.name))startRest(restSecs(),RC.circuit?'Circuit-rust':'Rust');
       }});
       card.appendChild(el('div',{class:'setrow'},[ck,el('div',{class:'fld'},[wi,el('span',{text:'kg'})]),el('div',{class:'fld'},[ri,el('span',{text:'reps'})])]));
     })(i)}
@@ -1289,7 +1450,17 @@ function viewPlan(){
       var md=el('select');[['','Altijd'],['3','Alleen bij 3 trainingen'],['4','Alleen bij 4 trainingen']].forEach(function(pp){var oo=el('option',{value:pp[0],text:pp[1]});if((ex.mode||'')===pp[0])oo.selected=true;md.appendChild(oo)});
       md.addEventListener('change',function(){if(md.value)ex.mode=md.value;else delete ex.mode;planTouch()});
       b.appendChild(n);
-      b.appendChild(el('div',{class:'g'},[el('div',null,[el('label',{text:'Sets'}),s]),el('div',null,[el('label',{text:'Herhalingen'}),r]),el('div',null,[el('label',{text:'Start kg'}),g])]));
+      var ty=el('select');[['','Normaal (sets × reps)'],['1','Pyramide (bv. 3-4-5-6-7)']].forEach(function(pp){var oo=el('option',{value:pp[0],text:pp[1]});if((ex.pyr?'1':'')===pp[0])oo.selected=true;ty.appendChild(oo)});
+      ty.addEventListener('change',function(){if(ty.value){ex.pyr=[3,4,5,6,7];ex.rounds=2;ex.restIn=15;ex.restRound=150;ex.restEnd=60;ex.sets=10;ex.reps='3-7'}else{delete ex.pyr;delete ex.rounds;delete ex.restIn;delete ex.restRound;delete ex.restEnd;ex.sets=3;ex.reps='10'}planTouch();render()});
+      b.appendChild(ty);
+      if(ex.pyr){
+        var py=el('input',{value:ex.pyr.join(',')});py.addEventListener('input',function(){var a=py.value.split(/[^0-9]+/).filter(Boolean).map(Number).slice(0,12);if(a.length){ex.pyr=a;ex.sets=a.length*(ex.rounds||2);ex.reps=a[0]+'-'+Math.max.apply(null,a);planTouch()}});
+        function nf(key,def,mx){var i=el('input',{type:'number',value:ex[key]!=null?ex[key]:def,inputmode:'numeric'});i.addEventListener('input',function(){ex[key]=Math.max(0,Math.min(mx,+i.value||0));if(key==='rounds'){ex.rounds=Math.max(1,ex.rounds);ex.sets=ex.pyr.length*ex.rounds}planTouch()});return i}
+        b.appendChild(el('div',{class:'g'},[el('div',null,[el('label',{text:'Pyramide (reps)'}),py]),el('div',null,[el('label',{text:'Rondes'}),nf('rounds',2,6)]),el('div',null,[el('label',{text:'Start kg'}),g])]));
+        b.appendChild(el('div',{class:'g'},[el('div',null,[el('label',{text:'Rust tussen (s)'}),nf('restIn',15,300)]),el('div',null,[el('label',{text:'Rust ronde (s)'}),nf('restRound',150,600)]),el('div',null,[el('label',{text:'Rust einde (s)'}),nf('restEnd',60,600)])]));
+      }else{
+        b.appendChild(el('div',{class:'g'},[el('div',null,[el('label',{text:'Sets'}),s]),el('div',null,[el('label',{text:'Herhalingen'}),r]),el('div',null,[el('label',{text:'Start kg'}),g])]));
+      }
       b.appendChild(el('label',{text:'Plaatje/filmpje (link)'}));b.appendChild(m);
       if(!her){b.appendChild(el('label',{text:'Zichtbaar'}));b.appendChild(md)}
       b.appendChild(el('div',{class:'row sp',style:'margin-top:6px'},[
