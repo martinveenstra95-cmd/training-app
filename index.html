@@ -1037,7 +1037,14 @@ rtEl.appendChild(rtBtn('−15',function(){RT.end-=15000;rtTick()}));
 rtEl.appendChild(rtBtn('+15',function(){RT.end+=15000;rtTick()}));
 rtEl.appendChild(rtBtn('✕',function(){rtStop()}));
 document.body.appendChild(rtEl);
-function beep(){try{if(navigator.vibrate)navigator.vibrate([200,100,200]);var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var a=new C(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.25;o.start();o.stop(a.currentTime+.35)}catch(e){}}
+var AC=null;
+function unlockAudio(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!AC)AC=new C();if(AC.state!=='running')AC.resume();var o=AC.createOscillator(),g=AC.createGain();g.gain.value=0.0001;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+0.02)}catch(e){}}
+function beep(){
+  try{if(navigator.vibrate)navigator.vibrate([300,120,300,120,300])}catch(e){}
+  try{if(!AC)return;if(AC.state!=='running')AC.resume();
+    [0,0.3,0.6].forEach(function(t,i){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=i==2?1175:880;o.connect(g);g.connect(AC.destination);var T=AC.currentTime+t;g.gain.setValueAtTime(0.0001,T);g.gain.exponentialRampToValueAtTime(0.6,T+0.02);g.gain.exponentialRampToValueAtTime(0.0001,T+0.22);o.start(T);o.stop(T+0.25)})
+  }catch(e){}
+}
 function fmtT(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 function rtTick(){
   var left=(RT.end-Date.now())/1000;
@@ -1046,11 +1053,14 @@ function rtTick(){
 }
 function rtStop(){if(RT.iv){clearInterval(RT.iv);RT.iv=null}rtEl.classList.remove('on');rtEl.classList.remove('end')}
 function startRest(secs,lab){
+  unlockAudio();
   if(!secs||secs<=0){return}
   RT.end=Date.now()+secs*1000;RT.lab=lab||'Rust';
   rtEl.classList.add('on');if(RT.iv)clearInterval(RT.iv);RT.iv=setInterval(rtTick,250);rtTick();
 }
 document.addEventListener('visibilitychange',function(){if(RT.iv)rtTick()});
+document.addEventListener('touchstart',function(){unlockAudio()},{once:true,passive:true});
+document.addEventListener('click',function(){unlockAudio()},{once:true});
 
 // ---------- views ----------
 var app=document.getElementById('app'),hdr=document.getElementById('hdr'),title=document.getElementById('title');
